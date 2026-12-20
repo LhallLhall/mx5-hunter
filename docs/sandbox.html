@@ -28,6 +28,39 @@ img.ph{width:120px;height:80px;object-fit:cover;border-radius:6px;background:#dd
 .good{color:#15803d;font-weight:700}.bad{color:#b91c1c;font-weight:700}
 .flag{font-size:12px;color:#92400e}.parts{font-size:11px;color:var(--mute)}
 a{color:#2563eb}.links a{display:block;font-size:12px}
+select.sort{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:5px 10px;font-weight:600;font:inherit}
+.lbl{display:none}
+details.feat{margin-top:8px;font-size:12px;max-width:420px}
+details.feat summary{cursor:pointer;font-weight:700;color:#2563eb;list-style:none;padding:4px 0}
+details.feat summary::-webkit-details-marker{display:none}
+details.feat summary::before{content:"▸ ";}details.feat[open] summary::before{content:"▾ ";}
+.fbox{background:#faf9f6;border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-top:4px}
+.fbox h4{margin:8px 0 3px;font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute)}
+.fbox h4:first-child{margin-top:0}
+.pk{display:inline-block;background:#ede9fe;color:#5b21b6;border-radius:6px;padding:2px 7px;margin:2px 3px 0 0;font-weight:600}
+.fbox ul{margin:0;padding-left:16px;columns:2;column-gap:16px}.fbox li{break-inside:avoid}
+.cmt{white-space:pre-wrap;color:#444;max-height:160px;overflow:auto}
+.sw{display:inline-block;width:10px;height:10px;border-radius:50%;border:1px solid #0003;vertical-align:-1px;margin-right:4px}
+td,.car{overflow-wrap:anywhere}
+@media (max-width:760px){
+  header{padding:16px 14px 4px}h1{font-size:19px}.sub{font-size:12px}
+  .bar,.stats{padding-left:14px;padding-right:14px}.wrap{padding:0 10px 30px}
+  .stat{padding:6px 10px}.stat b{font-size:16px}
+  thead{display:none}table,tbody,td{display:block;width:100%}table{border:0;background:none}
+  tr{display:grid;grid-template-columns:46px minmax(0,1fr) minmax(0,1fr);gap:4px 10px;background:var(--card);border:1px solid var(--line);
+     border-radius:12px;padding:12px;margin-bottom:12px}
+  td{border:0!important;padding:0}
+  td.c-tier{grid-row:span 2}
+  td.c-photo{grid-column:2/4}td.c-photo img.ph{width:100%;height:190px}
+  td.c-car{grid-column:1/4}
+  td.c-price,td.c-deal,td.c-miles,td.c-dist{grid-column:auto}
+  td.c-price{grid-column:1/3}
+  td.c-hist,td.c-links{grid-column:1/4}
+  td.c-listed{grid-column:auto}
+  .lbl{display:block;font-size:11px;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
+  .links a{display:inline-block;margin-right:14px;font-size:14px;padding:4px 0}
+  .demo{margin:8px 14px}
+}
 .demo{background:#fef3c7;border:1px solid #f59e0b;padding:10px 14px;margin:8px 28px;border-radius:8px}
 </style></head><body>
 <header><h1>MX-5 RF Grand Touring &middot; Manual</h1>
@@ -41,8 +74,8 @@ a{color:#2563eb}.links a{display:block;font-size:12px}
 <th>History &amp; flags</th><th data-k="days">Listed</th><th>Links</th></tr></thead>
 <tbody id="rows"></tbody></table></div>
 <script>
-const DATA = [{"vin": "JM1NDAM72M0457504", "heading": "", "price": 22999.0, "miles": 56934.0, "year": 2021, "model": "MX-5 Miata RF", "trim": "Grand Touring", "version": "Grand Touring", "transmission": "Manual", "body_type": "Convertible", "color": "", "dealer_name": "Dealer 11049358", "dealer_type": "independent", "seller_type": "dealer", "city": "West Chester", "state": "OH", "zip": "45011", "lat": 39.319607, "lon": -84.463325, "dist": 91.48, "url": "https://usedcarscincinnati.com/Inventory/Details?stock=GTX457504", "photo": "https://api.sandbox.marketcheck.com/v2/image/cache/car/JM1NDAM72M0457504-127d999c-7733/e5f83ece748f2728a42c2549377b439b?api_key=mc_test_45mgs8N33b8Mdqwhgf0gl8ftAzxdY3YX", "carfax_clean_title": false, "carfax_1_owner": false, "dom": 40, "source": "usedcarscincinnati.com", "score": 49.9, "tier": "F", "deal_pct": 0.00017034220118272716, "parts": {"value": 14.0, "year": 12.8, "miles": 4.2, "history": 5.0, "distance": 13.9}, "notes": [], "status": "new", "prev_price": null, "first_seen": "2026-12-20", "first_price": 22999.0, "fair": 23002.91836774839, "fair_local": 23002.91836774839, "fair_mc": null, "flags": [], "days": 40, "gone": false, "recall_url": "https://www.nhtsa.gov/recalls?vin=JM1NDAM72M0457504"}];
-const META = {"warnings": [], "run_at": "Dec 20 2026 10:36 PM", "model": "10 comps | +$313/model year, -$1,594/10k mi, Grand Touring +$0, manual +$488", "criteria": "2019+ \u00b7 \u2264$26,000 \u00b7 \u226475,000 mi \u00b7 KY, OH, IN, IL, MO, TN, VA, WV from 40509"};
+const DATA = [{"id": "JM1NDAM72M0457504-127d999c-7733", "vin": "JM1NDAM72M0457504", "interior_color": "", "heading": "", "price": 22999.0, "miles": 56934.0, "year": 2021, "model": "MX-5 Miata RF", "trim": "Grand Touring", "version": "Grand Touring", "transmission": "Manual", "body_type": "Convertible", "color": "", "dealer_name": "Dealer 11049358", "dealer_type": "independent", "seller_type": "dealer", "city": "West Chester", "state": "OH", "zip": "45011", "lat": 39.319607, "lon": -84.463325, "dist": 89.99551734447273, "url": "https://usedcarscincinnati.com/Inventory/Details?stock=GTX457504", "photo": "https://api.sandbox.marketcheck.com/v2/image/cache/car/JM1NDAM72M0457504-127d999c-7733/e5f83ece748f2728a42c2549377b439b?api_key=mc_test_45mgs8N33b8Mdqwhgf0gl8ftAzxdY3YX", "carfax_clean_title": null, "carfax_1_owner": null, "dom": 40, "source": "usedcarscincinnati.com", "details": {"packages": [], "options": [], "features": [], "comments": "", "keys": ["build", "carfax_1_owner", "carfax_clean_title", "data_source", "dealer", "dom", "dom_180", "dom_active", "dos_active", "first_seen_at", "first_seen_at_date", "first_seen_at_mc", "first_seen_at_mc_date", "first_seen_at_source", "first_seen_at_source_date", "id", "in_transit", "inventory_type", "last_seen_at", "last_seen_at_date", "mc_dealership", "media", "miles", "msrp", "price", "scraped_at", "scraped_at_date", "seller_type", "source", "vdp_url", "vin"]}, "score": 53.9, "tier": "D", "deal_pct": 0.00017034220118272716, "parts": {"value": 14.0, "year": 12.8, "miles": 4.2, "history": 9.0, "distance": 14.0}, "notes": ["Title/accident status unknown - pull history"], "status": "new", "prev_price": null, "first_seen": "2026-12-20", "first_price": 22999.0, "fair": 23002.91836774839, "fair_local": 23002.91836774839, "fair_mc": null, "flags": [], "days": 40, "gone": false, "recall_url": "https://www.nhtsa.gov/recalls?vin=JM1NDAM72M0457504"}];
+const META = {"warnings": [], "run_at": "Dec 20 2026 10:52 PM", "model": "10 comps | +$313/model year, -$1,594/10k mi, Grand Touring +$0, manual +$488", "criteria": "2019+ \u00b7 \u2264$26,000 \u00b7 \u226475,000 mi \u00b7 KY, OH, IN, IL, MO, TN, VA, WV from 40509"};
 const $ = s => document.querySelector(s);
 const fmt$ = n => n==null ? "—" : "$" + Math.round(n).toLocaleString();
 const fmtN = n => n==null ? "—" : Math.round(n).toLocaleString();
@@ -56,9 +89,27 @@ function stats(){
 }
 function filters(){
   $("#filters").innerHTML = [..."SABCDF"].map(t=>`<button class="chip ${tierOn.has(t)?"on":""}" data-t="${t}">${t}</button>`).join("")
-   + `<button class="chip ${showGone?"on":""}" id="g">Show removed</button>`;
+   + `<button class="chip ${showGone?"on":""}" id="g">Show removed</button>`
+   + `<select class="sort" id="sortSel">${[["score","Best score"],["price","Lowest price"],["deal_pct","Best deal"],["miles","Lowest miles"],["dist","Closest"],["year","Newest"]]
+       .map(([k,l])=>`<option value="${k}" ${k===sortK?"selected":""}>Sort: ${l}</option>`).join("")}</select>`;
+  $("#sortSel").onchange=e=>{sortK=e.target.value;sortDir=["price","miles","dist"].includes(sortK)?1:-1;render()};
   document.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{tierOn.has(b.dataset.t)?tierOn.delete(b.dataset.t):tierOn.add(b.dataset.t);filters();render()});
   $("#g").onclick=()=>{showGone=!showGone;filters();render()};
+}
+const SW={red:"#a3121f",gray:"#7d7f82",grey:"#7d7f82",white:"#f4f4f2",black:"#111",blue:"#1f4e9c",silver:"#c4c6c8",
+  quartz:"#cfc8bd",polymetal:"#5f6b73",green:"#2f5d50",orange:"#d2691e",yellow:"#e8c33a",brown:"#6b4a2f",tan:"#c9a77c",beige:"#d9c7a5"};
+function swatch(c){const k=Object.keys(SW).find(k=>(c||"").toLowerCase().includes(k));return k?`<span class="sw" style="background:${SW[k]}"></span>`:""}
+function featBox(d){
+  const f=d.details||{}, pk=f.packages||[], op=f.options||[], fe=f.features||[];
+  const n=pk.length+op.length+fe.length;
+  let h=`<h4>Color</h4>${swatch(d.color)}Exterior: ${esc(d.color||"n/a")}<br>${swatch(d.interior_color)}Interior: ${esc(d.interior_color||"n/a")}`;
+  if(pk.length) h+=`<h4>Packages</h4>`+pk.map(p=>`<span class="pk">${esc(p)}</span>`).join("");
+  if(op.length) h+=`<h4>Options</h4><ul>${op.map(o=>`<li>${esc(o)}</li>`).join("")}</ul>`;
+  if(fe.length) h+=`<h4>Features (${fe.length})</h4><ul>${fe.map(o=>`<li>${esc(o)}</li>`).join("")}</ul>`;
+  if(!d.details) h+=`<h4>Options</h4><span class="mute">Not loaded yet - fetched on the next run.</span>`;
+  else if(!n) h+=`<h4>Options</h4><span class="mute">Dealer didn't list options.</span>`;
+  if(f.comments) h+=`<h4>Dealer notes</h4><div class="cmt">${esc(f.comments)}</div>`;
+  return `<details class="feat"><summary>Color, packages &amp; features${pk.length?` · ${pk.length} pkg`:""}</summary><div class="fbox">${h}</div></details>`;
 }
 function esc(s){return String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
 function render(){
@@ -74,13 +125,13 @@ function render(){
       d.carfax_1_owner===true?"✅ 1 owner":d.carfax_1_owner===false?"Multiple owners":"❔ Owners unknown"].join("<br>");
     const flags = [...d.flags,...d.notes].map(f=>`<div class="flag">⚠ ${esc(f)}</div>`).join("");
     const parts = Object.entries(d.parts).map(([k,v])=>`${k} ${v}`).join(" · ");
-    return `<tr class="${d.gone?"gone":""}"><td><div class="tier" style="background:var(--${d.tier})">${d.tier}</div><div class="score">${d.score}</div></td>
-    <td>${d.photo?`<img class="ph" loading="lazy" src="${esc(d.photo)}" alt="">`:""}</td>
-    <td class="car"><b>${d.year} MX-5 RF ${esc(d.trim||"")}</b><div class="mute">${esc(d.color)} · ${esc(d.transmission||"trans. n/a")}</div><div class="mute">${esc(d.vin)}</div>${badges}<div class="parts">${parts}</div></td>
-    <td><b>${fmt$(d.price)}</b></td><td>${deal}</td><td>${fmtN(d.miles)}</td>
-    <td>${d.dist==null?"—":fmtN(d.dist)+" mi"}<div class="mute">${esc(d.city)}, ${esc(d.state)}</div></td>
-    <td style="font-size:12px">${hist}${flags}</td>
-    <td>${d.days??"—"}d<div class="mute">since ${esc(d.first_seen)}</div></td>
+    return `<tr class="${d.gone?"gone":""}"><td class="c-tier"><div class="tier" style="background:var(--${d.tier})">${d.tier}</div><div class="score">${d.score}</div></td>
+    <td class="c-photo">${d.photo?`<img class="ph" loading="lazy" src="${esc(d.photo)}" alt="">`:""}</td>
+    <td class="car c-car"><b>${d.year} MX-5 RF ${esc(d.trim||"")}</b><div class="mute">${esc(d.color)} · ${esc(d.transmission||"trans. n/a")}</div><div class="mute">${esc(d.vin)}</div>${badges}<div class="parts">${parts}</div>${featBox(d)}</td>
+    <td class="c-price"><span class="lbl">Price</span><b>${fmt$(d.price)}</b></td><td class="c-deal"><span class="lbl">vs market</span>${deal}</td><td class="c-miles"><span class="lbl">Miles</span>${fmtN(d.miles)}</td>
+    <td class="c-dist"><span class="lbl">Distance</span>${d.dist==null?"—":fmtN(d.dist)+" mi"}<div class="mute">${esc(d.city)}, ${esc(d.state)}</div></td>
+    <td class="c-hist" style="font-size:12px">${hist}${flags}</td>
+    <td class="c-listed"><span class="lbl">Listed</span>${d.days??"—"}d<div class="mute">since ${esc(d.first_seen)}</div></td>
     <td class="links">${d.url?`<a href="${esc(d.url)}" target="_blank" rel="noopener">Listing ↗</a>`:""}<a href="${esc(d.recall_url)}" target="_blank" rel="noopener">Open recalls ↗</a><span class="mute">${esc(d.dealer_name)}</span></td></tr>`}).join("")
     || `<tr><td colspan="10" style="text-align:center;padding:30px;color:#888">No cars match these filters right now.</td></tr>`;
 }
