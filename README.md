@@ -15,7 +15,7 @@ Try it without a key: `python run_hunt.py --demo --open` (fake listings).
 1. Pulls every used MX-5 RF listing in the region (aggregates dealer sites, Cars.com, Autotrader, CarGurus etc. via MarketCheck).
 2. Learns local fair market value from all of them (year, miles, trim, transmission), blended with MarketCheck Price when your plan has it.
 3. Keeps only RF + Grand Touring + manual (+ your price/mile/year limits); decodes each VIN with NHTSA.
-4. Scores 0–100 → tier: value 35 · year 15 (2021+ preferred) · miles 15 · history 20 · distance 15.
+4. Scores 0–100 → tier: value 35 · history 20 · year 15 (2021+ preferred) · miles 15 · distance 10 · color 5 (red/gray 5, black/white/silver 2).
    Branded/unclean title → forced F. Transmission not stated → capped at B until you confirm.
 5. Tracks history in `data/hunter.db`: NEW, PRICE DROP, and SOLD/REMOVED badges.
 6. Writes `output/dashboard.html` and sends a desktop notification (optional email) for new/dropped cars at tier B or better.

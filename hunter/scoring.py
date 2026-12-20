@@ -1,4 +1,6 @@
 """S-F tier scoring. Each component returns a 0..1 fraction multiplied by its weight."""
+import re
+
 from . import match
 
 
@@ -40,6 +42,13 @@ def score(l: dict, fair: float | None, dist: float | None, cfg: dict, flags: lis
         notes.append("Title/accident status unknown - pull history")
 
     parts["distance"] = _lin(dist, dcfg["zero_score_at"], dcfg["full_score_within"]) if dist is not None else 0.4
+
+    if w.get("color"):
+        c = cfg.get("colors", {})
+        text = f"{l.get('color', '')} {l.get('base_color', '')}".lower()
+        has = lambda words: any(re.search(rf"\b{re.escape(x)}\b", text) for x in words)
+        parts["color"] = 1.0 if has(c.get("liked", [])) else \
+            c.get("neutral_fraction", 0.4) if has(c.get("neutral", [])) else 0.0
 
     total = sum(parts[k] * w[k] for k in parts)
     cap = None

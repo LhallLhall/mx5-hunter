@@ -35,7 +35,13 @@ value = 35                    # asking price vs fair market value
 year = 15                     # newer + 2021+ preference
 miles = 15
 history = 20                  # clean title / 1-owner (from dealer listing)
-distance = 15
+distance = 10
+color = 5
+
+[colors]                      # matched as whole words against the listing's color names
+liked = ["red", "gray", "grey", "machine", "polymetal", "aero", "quartz"]   # full color points
+neutral = ["black", "white", "silver"]                                    # partial
+neutral_fraction = 0.4        # neutral colors get 40% (2 of 5 points)
 
 [distance]
 full_score_within = 60        # miles - full points inside this

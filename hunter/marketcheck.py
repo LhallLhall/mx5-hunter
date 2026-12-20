@@ -188,6 +188,7 @@ def normalize(raw: dict) -> dict:
         "transmission": b.get("transmission") or "",
         "body_type": b.get("body_type") or "",
         "color": raw.get("exterior_color") or raw.get("base_ext_color") or "",
+        "base_color": raw.get("base_ext_color") or "",
         "dealer_name": d.get("name") or "",
         "dealer_type": d.get("dealer_type"),
         "seller_type": raw.get("seller_type"),

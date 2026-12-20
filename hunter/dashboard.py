@@ -34,6 +34,8 @@ img.ph{width:120px;height:80px;object-fit:cover;border-radius:6px;background:#dd
 a{color:#2563eb}.links a{display:block;font-size:12px}
 select.sort{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:5px 10px;font-weight:600;font:inherit}
 .lbl{display:none}
+.src{display:inline-block;font-size:12px;font-weight:700;background:#eef2ff;color:#3730a3;border-radius:6px;padding:1px 7px}
+.src.big{background:#ecfeff;color:#155e75}
 details.feat{margin-top:8px;font-size:12px;max-width:420px}
 details.feat summary{cursor:pointer;font-weight:700;color:#2563eb;list-style:none;padding:4px 0}
 details.feat summary::-webkit-details-marker{display:none}
@@ -103,6 +105,16 @@ function filters(){
 const SW={red:"#a3121f",gray:"#7d7f82",grey:"#7d7f82",white:"#f4f4f2",black:"#111",blue:"#1f4e9c",silver:"#c4c6c8",
   quartz:"#cfc8bd",polymetal:"#5f6b73",green:"#2f5d50",orange:"#d2691e",yellow:"#e8c33a",brown:"#6b4a2f",tan:"#c9a77c",beige:"#d9c7a5"};
 function swatch(c){const k=Object.keys(SW).find(k=>(c||"").toLowerCase().includes(k));return k?`<span class="sw" style="background:${SW[k]}"></span>`:""}
+const SITES={"carvana.com":"Carvana","carmax.com":"CarMax","cars.com":"Cars.com","autotrader.com":"Autotrader",
+  "cargurus.com":"CarGurus","ebay.com":"eBay Motors","facebook.com":"Facebook"};
+function siteName(d){
+  let h=(d.source||"").toLowerCase();
+  if(!h && d.url){try{h=new URL(d.url).hostname}catch(e){}}
+  h=h.replace(/^www\./,"");
+  return SITES[h] || h || "dealer site";
+}
+function srcTag(d){const n=siteName(d), big=["Carvana","CarMax"].includes(n);
+  return `<span class="src ${big?"big":""}">${esc(n)}</span>${big?'<span class="mute"> · ships/transfers</span>':""}`}
 function featBox(d){
   const f=d.details||{}, pk=f.packages||[], op=f.options||[], fe=f.features||[];
   const n=pk.length+op.length+fe.length;
@@ -131,12 +143,12 @@ function render(){
     const parts = Object.entries(d.parts).map(([k,v])=>`${k} ${v}`).join(" · ");
     return `<tr class="${d.gone?"gone":""}"><td class="c-tier"><div class="tier" style="background:var(--${d.tier})">${d.tier}</div><div class="score">${d.score}</div></td>
     <td class="c-photo">${d.photo?`<img class="ph" loading="lazy" src="${esc(d.photo)}" alt="">`:""}</td>
-    <td class="car c-car"><b>${d.year} MX-5 RF ${esc(d.trim||"")}</b><div class="mute">${esc(d.color)} · ${esc(d.transmission||"trans. n/a")}</div><div class="mute">${esc(d.vin)}</div>${badges}<div class="parts">${parts}</div>${featBox(d)}</td>
+    <td class="car c-car"><b>${d.year} MX-5 RF ${esc(d.trim||"")}</b><div class="mute">${esc(d.color)} · ${esc(d.transmission||"trans. n/a")}</div><div class="mute">${esc(d.vin)}</div><div style="margin-top:3px">Listed on ${srcTag(d)}</div>${badges}<div class="parts">${parts}</div>${featBox(d)}</td>
     <td class="c-price"><span class="lbl">Price</span><b>${fmt$(d.price)}</b></td><td class="c-deal"><span class="lbl">vs market</span>${deal}</td><td class="c-miles"><span class="lbl">Miles</span>${fmtN(d.miles)}</td>
     <td class="c-dist"><span class="lbl">Distance</span>${d.dist==null?"—":fmtN(d.dist)+" mi"}<div class="mute">${esc(d.city)}, ${esc(d.state)}</div></td>
     <td class="c-hist" style="font-size:12px">${hist}${flags}</td>
     <td class="c-listed"><span class="lbl">Listed</span>${d.days??"—"}d<div class="mute">since ${esc(d.first_seen)}</div></td>
-    <td class="links">${d.url?`<a href="${esc(d.url)}" target="_blank" rel="noopener">Listing ↗</a>`:""}<a href="${esc(d.recall_url)}" target="_blank" rel="noopener">Open recalls ↗</a><span class="mute">${esc(d.dealer_name)}</span></td></tr>`}).join("")
+    <td class="links">${d.url?`<a href="${esc(d.url)}" target="_blank" rel="noopener">View on ${esc(siteName(d))} ↗</a>`:""}<a href="${esc(d.recall_url)}" target="_blank" rel="noopener">Open recalls ↗</a><span class="mute">${esc(d.dealer_name)}</span></td></tr>`}).join("")
     || `<tr><td colspan="10" style="text-align:center;padding:30px;color:#888">No cars match these filters right now.</td></tr>`;
 }
 document.querySelectorAll("th[data-k]").forEach(th=>th.onclick=()=>{const k=th.dataset.k;sortDir = sortK===k?-sortDir:-1;sortK=k;render()});
