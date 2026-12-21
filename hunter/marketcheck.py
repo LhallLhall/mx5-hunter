@@ -110,6 +110,10 @@ class Client:
             self.log("  WARNING: " + w)
         return out
 
+    def listing_details(self, listing_id: str) -> dict:
+        """1 call: full listing incl. options/features/packages and seller comments."""
+        return self._get(f"/listing/car/{listing_id}", {})
+
     def predict_price(self, vin: str, miles: int, dealer_type: str | None, zip_code: str) -> float | None:
         if not self.price_endpoint_ok:
             return None
@@ -129,6 +133,35 @@ class Client:
         return float(p) if p else None
 
 
+def extract_details(d: dict) -> dict:
+    """Pull options/features/packages out of a listing-details response, wherever they live."""
+    pools = [d, d.get("extra") or {}, d.get("build") or {}]
+    def grab(*keys):
+        out = []
+        for p in pools:
+            for k in keys:
+                v = p.get(k)
+                if isinstance(v, str) and v.strip():
+                    v = [x.strip() for x in v.replace("|", ",").split(",")]
+                if isinstance(v, list):
+                    out += [str(x.get("name") if isinstance(x, dict) else x).strip() for x in v if x]
+        seen, uniq = set(), []
+        for x in out:
+            if x and x.lower() not in seen:
+                seen.add(x.lower()); uniq.append(x)
+        return uniq
+    comments = ""
+    for p in pools:
+        comments = comments or (p.get("seller_comments") or p.get("description") or "")
+    return {
+        "packages": grab("options_packages", "packages", "option_packages"),
+        "options": grab("options", "installed_options", "high_value_features"),
+        "features": grab("features", "installed_features"),
+        "comments": str(comments)[:1200],
+        "keys": sorted(set(d.keys()) | {"extra." + k for k in (d.get("extra") or {}).keys()}),
+    }
+
+
 def normalize(raw: dict) -> dict:
     b = raw.get("build") or {}
     d = raw.get("dealer") or {}
@@ -142,7 +175,9 @@ def normalize(raw: dict) -> dict:
             return None
 
     return {
+        "id": raw.get("id") or "",
         "vin": (raw.get("vin") or "").upper(),
+        "interior_color": raw.get("interior_color") or raw.get("base_int_color") or "",
         "heading": raw.get("heading") or "",
         "price": fnum(raw.get("price")),
         "miles": fnum(raw.get("miles")),

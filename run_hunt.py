@@ -84,7 +84,7 @@ def main():
 
     # 3. Filter to target cars, verify with NHTSA decode
     rows, alerts = [], []
-    price_calls = 0
+    price_calls = details_calls = 0
     for l in listings:
         ok, _ = match.check(l, cfg)
         if not ok:
@@ -103,6 +103,20 @@ def main():
             flags.append(f"VIN decodes as {decode['Model']}")
         if not l["trim"] and decode and decode.get("Trim"):
             l["trim"] = decode["Trim"]
+
+        # Options / packages: 1 call per car, cached forever (a car's options never change)
+        details = store.get_details(l["vin"])
+        if details is None and client and l.get("id") and cfg["details"]["enabled"] \
+                and details_calls < cfg["details"]["max_calls_per_run"] and client.can_call(reserve=5):
+            try:
+                details = marketcheck.extract_details(client.listing_details(l["id"]))
+                details_calls += 1
+                if details_calls == 1:
+                    log(f"  details fields: {details['keys']}")
+                store.put_details(l["vin"], details)
+            except marketcheck.ApiError as e:
+                log(f"  details failed for {l['vin']}: {e}")
+        l["details"] = details
 
         # 4. Fair price: local model, blended with MarketCheck Price if available
         local = model.predict(l)

@@ -20,6 +20,9 @@ class Store:
         path.parent.mkdir(parents=True, exist_ok=True)
         self.db = sqlite3.connect(path)
         self.db.executescript(SCHEMA)
+        cols = [r[1] for r in self.db.execute("PRAGMA table_info(vin_cache)")]
+        if "details" not in cols:
+            self.db.execute("ALTER TABLE vin_cache ADD COLUMN details TEXT")
         self.today = date.today().isoformat()
 
     def upsert(self, l: dict) -> dict:
@@ -58,6 +61,14 @@ class Store:
     def put_decode(self, vin: str, decode: dict):
         self.db.execute("INSERT INTO vin_cache (vin, decode) VALUES (?,?) "
                         "ON CONFLICT(vin) DO UPDATE SET decode=excluded.decode", (vin, json.dumps(decode)))
+
+    def get_details(self, vin: str) -> dict | None:
+        r = self.db.execute("SELECT details FROM vin_cache WHERE vin=? AND details IS NOT NULL", (vin,)).fetchone()
+        return json.loads(r[0]) if r else None
+
+    def put_details(self, vin: str, details: dict):
+        self.db.execute("INSERT INTO vin_cache (vin, details) VALUES (?,?) "
+                        "ON CONFLICT(vin) DO UPDATE SET details=excluded.details", (vin, json.dumps(details)))
 
     def get_mc_price(self, vin: str, max_age_days: int = 7) -> tuple[bool, float | None]:
         r = self.db.execute("SELECT mc_price, mc_price_date FROM vin_cache WHERE vin=?", (vin,)).fetchone()
