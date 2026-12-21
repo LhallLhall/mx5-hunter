@@ -1,6 +1,7 @@
 """Local fair-market-value model learned from every comparable RF listing in the region.
 
-price ~ b0 + b1*(year-2019) + b2*(miles/10k) + b3*is_grand_touring + b4*is_manual
+Comps = RF listings of the target trim only (Grand Touring), so trim mix can't skew the estimate:
+price ~ b0 + b1*(year-2019) + b2*(miles/10k) + b3*is_manual + b4*is_2024plus (facelift)
 Fit by least squares, outliers (>2.5 sd) dropped once, then refit.
 """
 from . import match
@@ -10,8 +11,8 @@ MIN_COMPS = 10
 
 def _features(l: dict, gt_keywords) -> list[float]:
     return [1.0, l["year"] - 2019, l["miles"] / 10000.0,
-            1.0 if match.is_gt(l, gt_keywords) else 0.0,
-            1.0 if match.manual_status(l) is True else 0.0]
+            1.0 if match.manual_status(l) is True else 0.0,
+            1.0 if l["year"] >= 2024 else 0.0]
 
 
 def _solve(X: list[list[float]], y: list[float], ridge: float = 1e-3) -> list[float]:
@@ -35,7 +36,7 @@ class FairPriceModel:
     def __init__(self, comps: list[dict], gt_keywords: list[str]):
         self.gt = gt_keywords
         rows = [l for l in comps if l["price"] and l["miles"] is not None and l["year"]
-                and 5000 < l["price"] < 80000 and match.is_rf(l)]
+                and 5000 < l["price"] < 80000 and match.is_rf(l) and match.is_gt(l, gt_keywords)]
         self.n = len(rows)
         self.coef = None
         if self.n < MIN_COMPS:
@@ -59,7 +60,7 @@ class FairPriceModel:
     def describe(self) -> str:
         if not self.coef:
             return f"not enough comps ({self.n}) - value score neutral"
-        b0, yr, mi, gt, man = self.coef
+        b0, yr, mi, man, fl = self.coef
         sd = lambda v: f"{'+' if v >= 0 else '-'}${abs(v):,.0f}"
         return (f"{self.n} comps | {sd(yr)}/model year, {sd(mi)}/10k mi, "
-                f"Grand Touring {sd(gt)}, manual {sd(man)}")
+                f"manual {sd(man)}, 2024+ facelift {sd(fl)} (Grand Touring comps)")

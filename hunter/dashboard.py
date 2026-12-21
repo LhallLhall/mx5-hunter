@@ -119,13 +119,13 @@ function featBox(d){
   const f=d.details||{}, pk=f.packages||[], op=f.options||[], fe=f.features||[];
   const n=pk.length+op.length+fe.length;
   let h=`<h4>Color</h4>${swatch(d.color)}Exterior: ${esc(d.color||"n/a")}<br>${swatch(d.interior_color)}Interior: ${esc(d.interior_color||"n/a")}`;
-  if(pk.length) h+=`<h4>Packages</h4>`+pk.map(p=>`<span class="pk">${esc(p)}</span>`).join("");
+  if(pk.length) h+=`<h4>Mazda option codes</h4><div class="mute" style="margin-bottom:3px">Factory codes - ask the dealer or search the code to decode</div>`+pk.map(p=>`<span class="pk">${esc(p)}</span>`).join("");
   if(op.length) h+=`<h4>Options</h4><ul>${op.map(o=>`<li>${esc(o)}</li>`).join("")}</ul>`;
   if(fe.length) h+=`<h4>Features (${fe.length})</h4><ul>${fe.map(o=>`<li>${esc(o)}</li>`).join("")}</ul>`;
   if(!d.details) h+=`<h4>Options</h4><span class="mute">Not loaded yet - fetched on the next run.</span>`;
   else if(!n) h+=`<h4>Options</h4><span class="mute">Dealer didn't list options.</span>`;
   if(f.comments) h+=`<h4>Dealer notes</h4><div class="cmt">${esc(f.comments)}</div>`;
-  return `<details class="feat"><summary>Color, packages &amp; features${pk.length?` · ${pk.length} pkg`:""}</summary><div class="fbox">${h}</div></details>`;
+  return `<details class="feat"><summary>Color, options &amp; dealer notes${pk.length?` · ${pk.length} codes`:""}</summary><div class="fbox">${h}</div></details>`;
 }
 function esc(s){return String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
 function render(){
