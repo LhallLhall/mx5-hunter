@@ -43,7 +43,7 @@ def score(l: dict, fair: float | None, dist: float | None, cfg: dict, flags: lis
 
     total = sum(parts[k] * w[k] for k in parts)
     cap = None
-    if clean is False or match.BAD_TITLE.search(l["heading"]):
+    if match.BAD_TITLE.search(l["heading"]):
         cap = "F"  # dashboard already shows the title warning
     elif any("Transmission" in f for f in flags):
         cap = "B"

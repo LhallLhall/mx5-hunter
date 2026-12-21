@@ -33,6 +33,7 @@ def main():
     ap.add_argument("--demo", action="store_true")
     ap.add_argument("--open", action="store_true")
     ap.add_argument("--no-notify", action="store_true")
+    ap.add_argument("--offline", action="store_true", help="re-score last saved listings, 0 API calls")
     ap.add_argument("--sandbox", action="store_true", help="use MarketCheck sandbox (fake data, never billed)")
     ap.add_argument("--out", help="dashboard output path (cloud run writes docs/index.html)")
     ap.add_argument("--probe", action="store_true", help="1 API call: print MarketCheck model/trim labels")
@@ -46,8 +47,11 @@ def main():
 
     # 1. Pull listings
     client = None
+    last_raw = ROOT / "data" / "last_listings.json"
     if args.demo:
         raw = json.loads((ROOT / "fixtures" / "sample_listings.json").read_text(encoding="utf-8"))
+    elif args.offline:
+        raw = json.loads(last_raw.read_text(encoding="utf-8"))
     else:
         key_name = "SANDBOX_MARKETCHECK_API_KEY" if args.sandbox else "MARKETCHECK_API_KEY"
         key = os.environ.get(key_name)
@@ -68,6 +72,8 @@ def main():
             return
         log(f"Searching MarketCheck ({client_month(store)} calls used this month)...")
         raw = client.search(cfg)
+        if not args.sandbox:
+            last_raw.write_text(json.dumps(raw), encoding="utf-8")
     listings = [marketcheck.normalize(r) for r in raw]
     listings = list({l["vin"]: l for l in listings if l["vin"]}.values())  # dedupe by VIN
     log(f"{len(listings)} RF/MX-5 listings in region (used for market comps)")

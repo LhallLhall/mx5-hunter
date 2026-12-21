@@ -5,6 +5,7 @@ home_zip = "40509"            # Lexington, KY
 home_lat = 38.0175
 home_lon = -84.4220
 radius_miles = 500            # big enough to reach the far corners of every bordering state
+plan_radius_limit = 100       # MarketCheck free plan max; above this we search by state and compute distance ourselves
 states = ["KY", "OH", "IN", "IL", "MO", "TN", "VA", "WV"]
 year_min = 2019
 preferred_year_min = 2021     # CarPlay preference - these years score higher

@@ -33,8 +33,7 @@ class Client:
         s = cfg["search"]
         return self._get("/search/car/active", {
             "make": "Mazda", "year_range": f"{s['year_min']}-2035", "car_type": "used",
-            "zip": s["home_zip"], "radius": s["radius_miles"], "state": ",".join(s["states"]),
-            "rows": 1, "facets": "model|0|50,trim|0|50,body_type|0|50,transmission|0|50,state|0|20"})
+            "state": ",".join(s["states"]), "rows": 1, "facets": "model|0|50,trim|0|50,body_type|0|50,transmission|0|50,state|0|20"})
 
     def can_call(self, reserve: int = 0) -> bool:
         if self.calls + reserve >= self.max_calls:
@@ -70,14 +69,13 @@ class Client:
             "year_range": f"{s['year_min']}-2035",
             "miles_range": f"0-{comps['miles_max']}",
             "car_type": "used",
-            "zip": s["home_zip"],
-            "radius": s["radius_miles"],
             "state": ",".join(s["states"]),
             "rows": ROWS,
             "sort_by": "price",
             "sort_order": "asc",
         }
-        # Try the RF model name first (small result set); fall back to all MX-5s + local RF filter.
+        if s["radius_miles"] <= s.get("plan_radius_limit", 100):
+            base.update(zip=s["home_zip"], radius=s["radius_miles"])
         listings = self._paged({**base, "model": "MX-5 Miata RF"}, comps["max_pages"])
         if not listings:
             self.warnings.append("Search for model 'MX-5 Miata RF' returned nothing - check logs")
@@ -166,8 +164,9 @@ def normalize(raw: dict) -> dict:
         "dist": fnum(raw.get("dist")),
         "url": raw.get("vdp_url") or "",
         "photo": photos[0] if photos else "",
-        "carfax_clean_title": raw.get("carfax_clean_title"),
-        "carfax_1_owner": raw.get("carfax_1_owner"),
+        # MarketCheck reports false when the dealer page just doesn't mention it, so false = unknown
+        "carfax_clean_title": True if raw.get("carfax_clean_title") is True else None,
+        "carfax_1_owner": True if raw.get("carfax_1_owner") is True else None,
         "dom": raw.get("dom"),
         "source": raw.get("source") or "",
     }
