@@ -78,24 +78,25 @@ class Client:
             "sort_order": "asc",
         }
         # Try the RF model name first (small result set); fall back to all MX-5s + local RF filter.
-        for model in ("MX-5 Miata RF", "MX-5 Miata"):
-            listings = self._paged({**base, "model": model}, comps["max_pages"])
-            if listings:
-                return listings
-        return []
+        listings = self._paged({**base, "model": "MX-5 Miata RF"}, comps["max_pages"])
+        if not listings:
+            self.warnings.append("Search for model 'MX-5 Miata RF' returned nothing - check logs")
+        return listings
 
     def _paged(self, params: dict, max_pages: int) -> list[dict]:
         out: list[dict] = []
         try:
             first = self._get("/search/car/active", {**params, "start": 0})
         except ApiError as e:
-            if e.status in (400, 422) and "radius" in e.body.lower():
-                self.log(f"  radius {params['radius']} rejected by plan; retrying state-only search")
-                params = {k: v for k, v in params.items() if k != "radius"}
+            if e.status in (400, 403, 422) and "radius" in e.body.lower():
+                self.log(f"  radius {params['radius']} rejected: {e.body[:250]}")
+                self.log("  retrying with state filter only (distance computed locally)")
+                params = {k: v for k, v in params.items() if k not in ("radius", "zip")}
                 first = self._get("/search/car/active", {**params, "start": 0})
             else:
                 raise
         total = first.get("num_found", 0)
+        self.log(f"  model={params.get('model')!r}: num_found={total}")
         out.extend(first.get("listings", []))
         page = 1
         while len(out) < total and page < max_pages and self.can_call(reserve=1):
