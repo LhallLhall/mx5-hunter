@@ -65,6 +65,11 @@ def main():
                                     monthly_budget=v["monthly_call_budget"],
                                     on_call=store.record_call)
         if args.probe:
+            # quota test: two identical tiny calls, then one 50-row page, logging the quota after each
+            client.probe(cfg)
+            client.probe(cfg)
+            client._get("/search/car/active", {"make": "Mazda", "model": "MX-5 Miata RF", "car_type": "used",
+                                               "state": ",".join(s["states"]), "rows": 50, "start": 0})
             data = client.probe(cfg)
             print(f"num_found={data.get('num_found')}")
             for name, items in (data.get("facets") or {}).items():

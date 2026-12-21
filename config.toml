@@ -27,7 +27,7 @@ max_calls_per_run = 20        # HARD stop: no run ever makes more than this many
 monthly_call_budget = 400     # HARD stop: all calls stop at this local monthly count (free plan = 500)
 
 [details]
-enabled = true                # fetch options/packages/features: 1 call per NEW car, cached forever
+enabled = false               # OFF to save quota. true = fetch options/packages/features for new cars (cached forever)
 max_calls_per_run = 12
 
 [weights]                     # points out of 100

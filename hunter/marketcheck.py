@@ -56,7 +56,10 @@ class Client:
         headers: dict = {}
         data = get_json(f"{self.base}{path}", {"api_key": self.key, **params}, headers_out=headers)
         try:
+            before = self.quota_remaining
             self.quota_remaining = int(headers["quota-remaining"])
+            self.log(f"    quota: {path.split('/')[2] if path.count('/') > 1 else path} -> "
+                     f"{self.quota_remaining} left" + (f" (-{before - self.quota_remaining})" if before else ""))
             self.quota_limit = int(headers.get("quota-limit") or 0) or None
         except (KeyError, ValueError):
             pass
