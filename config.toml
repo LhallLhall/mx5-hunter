@@ -21,8 +21,9 @@ max_pages = 6                 # 50 listings per page; each page = 1 API call
 
 [valuation]
 use_marketcheck_price = true  # extra API call per NEW car (cached 7 days); turned off automatically if your plan lacks it
-max_price_calls_per_run = 15
-monthly_call_budget = 450     # free plan = 500; price lookups pause when near this
+max_price_calls_per_run = 10
+max_calls_per_run = 20        # HARD stop: no run ever makes more than this many calls
+monthly_call_budget = 400     # HARD stop: all calls stop at this local monthly count (free plan = 500)
 
 [weights]                     # points out of 100
 value = 35                    # asking price vs fair market value

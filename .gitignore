@@ -4,3 +4,4 @@ data/demo.db
 output/
 logs/
 __pycache__/
+data/sandbox.db

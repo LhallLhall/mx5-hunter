@@ -12,13 +12,15 @@ class ApiError(Exception):
         self.body = body
 
 
-def get_json(url: str, params: dict | None = None, timeout: int = 90, retries: int = 2):
+def get_json(url: str, params: dict | None = None, timeout: int = 90, retries: int = 2, headers_out: dict | None = None):
     if params:
         url = f"{url}?{urllib.parse.urlencode({k: v for k, v in params.items() if v is not None})}"
     req = urllib.request.Request(url, headers={"User-Agent": "mx5-hunter/1.0", "Accept": "application/json"})
     for attempt in range(retries + 1):
         try:
             with urllib.request.urlopen(req, timeout=timeout) as r:
+                if headers_out is not None:
+                    headers_out.update({k.lower(): v for k, v in r.headers.items()})
                 return json.loads(r.read().decode("utf-8"))
         except urllib.error.HTTPError as e:
             body = e.read().decode("utf-8", "replace")

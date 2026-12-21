@@ -33,6 +33,7 @@ def main():
     ap.add_argument("--demo", action="store_true")
     ap.add_argument("--open", action="store_true")
     ap.add_argument("--no-notify", action="store_true")
+    ap.add_argument("--sandbox", action="store_true", help="use MarketCheck sandbox (fake data, never billed)")
     ap.add_argument("--out", help="dashboard output path (cloud run writes docs/index.html)")
     ap.add_argument("--probe", action="store_true", help="1 API call: print MarketCheck model/trim labels")
     args = ap.parse_args()
@@ -40,18 +41,25 @@ def main():
     load_env()
     cfg = load_config()
     s = cfg["search"]
-    store = Store(ROOT / "data" / ("demo.db" if args.demo else "hunter.db"))
+    db_name = "demo.db" if args.demo else "sandbox.db" if args.sandbox else "hunter.db"
+    store = Store(ROOT / "data" / db_name)
 
     # 1. Pull listings
     client = None
     if args.demo:
         raw = json.loads((ROOT / "fixtures" / "sample_listings.json").read_text(encoding="utf-8"))
     else:
-        key = os.environ.get("MARKETCHECK_API_KEY")
+        key_name = "SANDBOX_MARKETCHECK_API_KEY" if args.sandbox else "MARKETCHECK_API_KEY"
+        key = os.environ.get(key_name)
         if not key:
-            log("ERROR: MARKETCHECK_API_KEY missing - copy .env.example to .env and add your key.")
+            log(f"ERROR: {key_name} missing - add it to .env (local) or repo secrets (cloud).")
             sys.exit(2)
-        client = marketcheck.Client(key, log)
+        v = cfg["valuation"]
+        client = marketcheck.Client(key, log, sandbox=args.sandbox,
+                                    max_calls_this_run=v["max_calls_per_run"],
+                                    used_this_month=store.calls_this_month(),
+                                    monthly_budget=v["monthly_call_budget"],
+                                    on_call=store.record_call)
         if args.probe:
             data = client.probe(cfg)
             print(f"num_found={data.get('num_found')}")
@@ -71,7 +79,6 @@ def main():
     # 3. Filter to target cars, verify with NHTSA decode
     rows, alerts = [], []
     price_calls = 0
-    quota_left = cfg["valuation"].get("monthly_call_budget", 450) - store.calls_this_month()
     for l in listings:
         ok, _ = match.check(l, cfg)
         if not ok:
@@ -97,7 +104,7 @@ def main():
         if client and cfg["valuation"]["use_marketcheck_price"]:
             cached, mc = store.get_mc_price(l["vin"])
             if not cached and price_calls < cfg["valuation"]["max_price_calls_per_run"] \
-                    and client.price_endpoint_ok and quota_left - client.calls > 30:
+                    and client.price_endpoint_ok and client.can_call(reserve=5):
                 mc = client.predict_price(l["vin"], int(l["miles"]), l["dealer_type"], s["home_zip"])
                 price_calls += 1
                 if client.price_endpoint_ok:
@@ -124,7 +131,10 @@ def main():
         rows.append(g)
 
     calls = client.calls if client else 0
-    store.log_run(calls, len([r for r in rows if not r["gone"]]), "demo" if args.demo else "")
+    store.log_run(0, len([r for r in rows if not r["gone"]]), "demo" if args.demo else "")
+    if client:
+        log(f"API usage: {calls} calls this run | ~{store.calls_this_month()} this month (local count) | "
+            f"MarketCheck reports {client.quota_remaining} of {client.quota_limit} remaining")
     store.commit()
 
     # 6. Dashboard
@@ -132,14 +142,13 @@ def main():
             "criteria": f"{s['year_min']}+ · ≤${s['price_max']:,} · ≤{s['miles_max']:,} mi · "
                         f"{', '.join(s['states'])} from {s['home_zip']}"}
     out_path = Path(args.out) if args.out else ROOT / "output" / ("demo_dashboard.html" if args.demo else "dashboard.html")
-    out = dashboard.write(out_path,
-                          rows, meta, demo=args.demo)
+    out = dashboard.write(out_path, rows, meta, demo=args.demo or args.sandbox)
     active = [r for r in rows if not r["gone"]]
     tiers = {t: sum(1 for r in active if r["tier"] == t) for t in TIER_ORDER}
     log(f"{len(active)} matching cars | tiers {tiers} | {len(alerts)} alerts | {calls} API calls | {out}")
 
     # 7. Alerts
-    if alerts and not args.no_notify:
+    if alerts and not args.no_notify and not args.sandbox:
         alerts.sort(key=lambda r: -r["score"])
         top = alerts[0]
         if cfg["alerts"]["toast"]:

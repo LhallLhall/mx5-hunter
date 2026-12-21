@@ -73,6 +73,10 @@ class Store:
     def log_run(self, calls: int, matches: int, note: str = ""):
         self.db.execute("INSERT INTO runs VALUES (datetime('now','localtime'),?,?,?)", (calls, matches, note))
 
+    def record_call(self):
+        self.db.execute("INSERT INTO runs VALUES (datetime('now','localtime'),1,0,'api call')")
+        self.db.commit()
+
     def calls_this_month(self) -> int:
         r = self.db.execute("SELECT COALESCE(SUM(api_calls),0) FROM runs WHERE run_at >= ?",
                             (date.today().replace(day=1).isoformat(),)).fetchone()

@@ -3,10 +3,16 @@ name: Daily MX-5 hunt
 on:
   schedule:
     - cron: "0 13 * * *"   # 13:00 UTC = 8 AM Eastern standard time (9 AM during daylight time)
-  workflow_dispatch:        # "Run workflow" button for manual runs
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "real = normal run | sandbox = fake data, free key | probe-sandbox / probe = 1 call, show labels"
+        type: choice
+        options: [real, sandbox, probe-sandbox, probe]
+        default: real
 
 permissions:
-  contents: write           # to save the history DB + dashboard back to the repo
+  contents: write
 
 concurrency:
   group: hunt
@@ -16,26 +22,34 @@ jobs:
   hunt:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    env:
+      MODE: ${{ inputs.mode || 'real' }}
+      MARKETCHECK_API_KEY: ${{ secrets.MARKETCHECK_API_KEY }}
+      SANDBOX_MARKETCHECK_API_KEY: ${{ secrets.SANDBOX_MARKETCHECK_API_KEY }}
+      SMTP_HOST: smtp.gmail.com
+      SMTP_PORT: "587"
+      SMTP_USER: ${{ secrets.SMTP_USER }}
+      SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+      ALERT_TO: ${{ secrets.ALERTS_TO }}
+      DASHBOARD_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
-      - name: Run hunt
-        env:
-          MARKETCHECK_API_KEY: ${{ secrets.MARKETCHECK_API_KEY }}
-          SMTP_HOST: smtp.gmail.com
-          SMTP_PORT: "587"
-          SMTP_USER: ${{ secrets.SMTP_USER }}
-          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
-          ALERT_TO: ${{ secrets.ALERT_TO }}
-          DASHBOARD_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
-        run: python run_hunt.py --out docs/index.html
+      - name: Run
+        run: |
+          case "$MODE" in
+            real)          python run_hunt.py --out docs/index.html ;;
+            sandbox)       python run_hunt.py --sandbox --out docs/sandbox.html ;;
+            probe-sandbox) python run_hunt.py --sandbox --probe ;;
+            probe)         python run_hunt.py --probe ;;
+          esac
       - name: Save history + dashboard
-        if: always()
+        if: always() && (env.MODE == 'real' || env.MODE == 'sandbox' || env.MODE == 'probe')
         run: |
           git config user.name "mx5-hunter-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/hunter.db docs/index.html || true
-          git diff --cached --quiet || git commit -m "Daily hunt $(date -u +%F) [skip ci]"
+          git add data/hunter.db docs/ 2>/dev/null || true
+          git diff --cached --quiet || git commit -m "Hunt $MODE $(date -u +%F) [skip ci]"
           git push

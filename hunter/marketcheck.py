@@ -2,13 +2,28 @@
 from .http import ApiError, get_json
 
 BASE = "https://api.marketcheck.com/v2"
+SANDBOX_BASE = "https://api.sandbox.marketcheck.com/v2"
 ROWS = 50
 
 
+class BudgetStop(Exception):
+    """Raised instead of making a call that would exceed a spending guard."""
+
+
 class Client:
-    def __init__(self, api_key: str, log=print):
+    def __init__(self, api_key: str, log=print, sandbox: bool = False,
+                 max_calls_this_run: int = 20, used_this_month: int = 0, monthly_budget: int = 400,
+                 on_call=None):
         self.key = api_key
+        self.base = SANDBOX_BASE if sandbox else BASE
+        self.sandbox = sandbox
         self.calls = 0
+        self.max_calls = max_calls_this_run
+        self.used_before = used_this_month
+        self.budget = monthly_budget
+        self.on_call = on_call                     # persists each call immediately (survives crashes)
+        self.quota_remaining: int | None = None   # from MarketCheck's Quota-Remaining header
+        self.quota_limit: int | None = None
         self.log = log
         self.price_endpoint_ok = True
         self.warnings: list[str] = []
@@ -21,9 +36,32 @@ class Client:
             "zip": s["home_zip"], "radius": s["radius_miles"], "state": ",".join(s["states"]),
             "rows": 1, "facets": "model|0|50,trim|0|50,body_type|0|50,transmission|0|50,state|0|20"})
 
+    def can_call(self, reserve: int = 0) -> bool:
+        if self.calls + reserve >= self.max_calls:
+            return False
+        if not self.sandbox:
+            if self.used_before + self.calls + reserve >= self.budget:
+                return False
+            # MarketCheck's own counter: keep a safety margin of 50 below their limit
+            if self.quota_remaining is not None and self.quota_remaining - reserve <= 50:
+                return False
+        return True
+
     def _get(self, path: str, params: dict):
+        if not self.can_call():
+            raise BudgetStop(f"call guard hit: {self.calls} this run, ~{self.used_before + self.calls} this month, "
+                             f"MarketCheck says {self.quota_remaining} left")
         self.calls += 1
-        return get_json(f"{BASE}{path}", {"api_key": self.key, **params})
+        if self.on_call:
+            self.on_call()
+        headers: dict = {}
+        data = get_json(f"{self.base}{path}", {"api_key": self.key, **params}, headers_out=headers)
+        try:
+            self.quota_remaining = int(headers["quota-remaining"])
+            self.quota_limit = int(headers.get("quota-limit") or 0) or None
+        except (KeyError, ValueError):
+            pass
+        return data
 
     def search(self, cfg: dict) -> list[dict]:
         s, comps = cfg["search"], cfg["comps"]
@@ -60,7 +98,7 @@ class Client:
         total = first.get("num_found", 0)
         out.extend(first.get("listings", []))
         page = 1
-        while len(out) < total and page < max_pages:
+        while len(out) < total and page < max_pages and self.can_call(reserve=1):
             data = self._get("/search/car/active", {**params, "start": page * ROWS})
             batch = data.get("listings", [])
             if not batch:
