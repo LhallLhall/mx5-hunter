@@ -121,9 +121,9 @@ def main():
         # 4. Fair price: local model, blended with MarketCheck Price if available
         local = model.predict(l)
         mc = None
-        if client and cfg["valuation"]["use_marketcheck_price"]:
-            cached, mc = store.get_mc_price(l["vin"])
-            if not cached and price_calls < cfg["valuation"]["max_price_calls_per_run"] \
+        if cfg["valuation"]["use_marketcheck_price"]:
+            cached, mc = store.get_mc_price(l["vin"], max_age_days=7 if client else 3650)
+            if client and not cached and price_calls < cfg["valuation"]["max_price_calls_per_run"] \
                     and client.price_endpoint_ok and client.can_call(reserve=5):
                 mc = client.predict_price(l["vin"], int(l["miles"]), l["dealer_type"], s["home_zip"])
                 price_calls += 1
