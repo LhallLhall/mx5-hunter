@@ -1,0 +1,48 @@
+# MX-5 RF Hunter - search + scoring settings. Edit freely; no code changes needed.
+
+[search]
+home_zip = "40509"            # Lexington, KY
+home_lat = 38.0175
+home_lon = -84.4220
+radius_miles = 500            # big enough to reach the far corners of every bordering state
+states = ["KY", "OH", "IN", "IL", "MO", "TN", "VA", "WV"]
+year_min = 2019
+preferred_year_min = 2021     # CarPlay preference - these years score higher
+price_max = 26000
+miles_max = 75000
+require_rf = true
+require_manual = true
+trim_keywords = ["grand touring"]   # matched case-insensitively against trim/heading
+
+[comps]
+# A wider pull (any trim/transmission, no price cap) used to learn local fair market value.
+miles_max = 100000
+max_pages = 6                 # 50 listings per page; each page = 1 API call
+
+[valuation]
+use_marketcheck_price = true  # extra API call per NEW car (cached 7 days); turned off automatically if your plan lacks it
+max_price_calls_per_run = 15
+monthly_call_budget = 450     # free plan = 500; price lookups pause when near this
+
+[weights]                     # points out of 100
+value = 35                    # asking price vs fair market value
+year = 15                     # newer + 2021+ preference
+miles = 15
+history = 20                  # clean title / 1-owner (from dealer listing)
+distance = 15
+
+[distance]
+full_score_within = 60        # miles - full points inside this
+zero_score_at = 500           # miles - zero distance points here
+
+[tiers]                       # minimum score for each tier
+S = 85
+A = 75
+B = 65
+C = 55
+D = 45
+
+[alerts]
+min_tier = "B"                # notify on new listings / price drops at or above this tier
+toast = true                  # Windows desktop notification
+email = false                 # needs SMTP_* settings in .env

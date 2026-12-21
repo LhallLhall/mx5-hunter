@@ -1,0 +1,1322 @@
+[
+ {
+  "id": "demo0",
+  "vin": "DEMOJM1NDAM000000",
+  "heading": "2021 Mazda MX-5 Miata RF Grand Touring",
+  "price": 21200.0,
+  "miles": 14328,
+  "exterior_color": "Soul Red Crystal",
+  "vdp_url": "",
+  "dom": 47,
+  "seller_type": "dealer",
+  "carfax_clean_title": true,
+  "carfax_1_owner": false,
+  "dealer": {
+   "name": "Demo Motors Roanoke",
+   "city": "Roanoke",
+   "state": "VA",
+   "zip": "00000",
+   "latitude": "37.27",
+   "longitude": "-79.94",
+   "dealer_type": "franchise"
+  },
+  "build": {
+   "year": 2021,
+   "make": "Mazda",
+   "model": "MX-5 Miata RF",
+   "trim": "Grand Touring",
+   "transmission": "",
+   "body_type": "Convertible"
+  },
+  "media": {
+   "photo_links": []
+  }
+ },
+ {
+  "id": "demo1",
+  "vin": "DEMOJM1NDAM000001",
+  "heading": "2020 Mazda MX-5 Miata RF Grand Touring 6-Speed Manual",
+  "price": 17100.0,
+  "miles": 64838,
+  "exterior_color": "Jet Black",
+  "vdp_url": "",
+  "dom": 8,
+  "seller_type": "dealer",
+  "carfax_clean_title": true,
+  "carfax_1_owner": true,
+  "dealer": {
+   "name": "Demo Motors Columbus",
+   "city": "Columbus",
+   "state": "OH",
+   "zip": "00000",
+   "latitude": "39.96",
+   "longitude": "-83.0",
+   "dealer_type": "franchise"
+  },
+  "build": {
+   "year": 2020,
+   "make": "Mazda",
+   "model": "MX-5 Miata RF",
+   "trim": "Grand Touring",
+   "transmission": "Manual",
+   "body_type": "Convertible"
+  },
+  "media": {
+   "photo_links": []
+  }
+ },
+ {
+  "id": "demo2",
+  "vin": "DEMOJM1NDAM000002",
+  "heading": "2019 Mazda MX-5 Miata RF Club",
+  "price": 21400.0,
+  "miles": 14499,
+  "exterior_color": "Machine Gray",
+  "vdp_url": "",
+  "dom": 38,
+  "seller_type": "dealer",
+  "carfax_clean_title": false,
+  "carfax_1_owner": true,
+  "dealer": {
+   "name": "Demo Motors Lexington",
+   "city": "Lexington",
+   "state": "KY",
+   "zip": "00000",
+   "latitude": "38.03",
+   "longitude": "-84.49",
+   "dealer_type": "franchise"
+  },
+  "build": {
+   "year": 2019,
+   "make": "Mazda",
+   "model": "MX-5 Miata RF",
+   "trim": "Club",
+   "transmission": "",
+   "body_type": "Convertible"
+  },
+  "media": {
+   "photo_links": []
+  }
+ },
+ {
+  "id": "demo3",
+  "vin": "DEMOJM1NDAM000003",
+  "heading": "2019 Mazda MX-5 Miata RF Club",
+  "price": 14200.0,
+  "miles": 81434,
+  "exterior_color": "Soul Red Crystal",
+  "vdp_url": "",
+  "dom": 75,
+  "seller_type": "dealer",
+  "carfax_clean_title": true,
+  "carfax_1_owner": null,
+  "dealer": {
+   "name": "Demo Motors Cincinnati",
+   "city": "Cincinnati",
+   "state": "OH",
+   "zip": "00000",
+   "latitude": "39.1",
+   "longitude": "-84.51",
+   "dealer_type": "franchise"
+  },
+  "build": {
+   "year": 2019,
+   "make": "Mazda",
+   "model": "MX-5 Miata RF",
+   "trim": "Club",
+   "transmission": "Automatic",
+   "body_type": "Convertible"
+  },
+  "media": {
+   "photo_links": []
+  }
+ },
+ {
+  "id": "demo4",
+  "vin": "DEMOJM1NDAM000004",
+  "heading": "2019 Mazda MX-5 Miata RF Club",
+  "price": 11700.0,
+  "miles": 81972,
+  "exterior_color": "Jet Black",
+  "vdp_url": "",
+  "dom": 41,
+  "seller_type": "dealer",
+  "carfax_clean_title": false,
+  "carfax_1_owner": false,
+  "dealer": {
+   "name": "Demo Motors Columbus",
+   "city": "Columbus",
+   "state": "OH",
+   "zip": "00000",
+   "latitude": "39.96",
+   "longitude": "-83.0",
+   "dealer_type": "franchise"
+  },
+  "build": {
+   "year": 2019,
+   "make": "Mazda",
+   "model": "MX-5 Miata RF",
+   "trim": "Club",
+   "transmission": "Manual",
+   "body_type": "Convertible"
+  },
+  "media": {
+   "photo_links": []
+  }
+ },
+ {
+  "id": "demo5",
+  "vin": "DEMOJM1NDAM000005",
+  "heading": "2023 Mazda MX-5 Miata RF Grand Touring Rebuilt Title",
+  "price": 26200.0,
+  "miles": 40561,
+  "exterior_color": "Machine Gray",
+  "vdp_url": "",
+  "dom": 11,
+  "seller_type": "dealer",
+  "carfax_clean_title": null,
+  "carfax_1_owner": false,
+  "dealer": {
+   "name": "Demo Motors Pittsburgh",
+   "city": "Pittsburgh",
+   "state": "PA",
+   "zip": "00000",
+   "latitude": "40.44",
+   "longitude": "-79.99",
+   "dealer_type": "franchise"
+  },
+  "build": {
+   "year": 2023,
+   "make": "Mazda",
+   "model": "MX-5 Miata RF",
+   "trim": "Grand Touring",
+   "transmission": "Automatic",
+   "body_type": "Convertible"
+  },
+  "media": {
+   "photo_links": []
+  }
+ },
+ {
+  "id": "demo6",
+  "vin": "DEMOJM1NDAM000006",
+  "heading": "2023 Mazda MX-5 Miata RF Grand Touring",
+  "price": 24600.0,
+  "miles": 45740,
+  "exterior_color": "Soul Red Crystal",
+  "vdp_url": "",
+  "dom": 66,
+  "seller_type": "dealer",
+  "carfax_clean_title": false,
+  "carfax_1_owner": true,
+  "dealer": {
+   "name": "Demo Motors Louisville",
+   "city": "Louisville",
+   "state": "KY",
+   "zip": "00000",
+   "latitude": "38.25",
+   "longitude": "-85.76",
+   "dealer_type": "franchise"
+  },
+  "build": {
+   "year": 2023,
+   "make": "Mazda",
+   "model": "MX-5 Miata RF",
+   "trim": "Grand Touring",
+   "transmission": "",
+   "body_type": "Convertible"
+  },
+  "media": {
+   "photo_links": []
+  }
+ },
+ {
+  "id": "demo7",
+  "vin": "DEMOJM1NDAM000007",
+  "heading": "2021 Mazda MX-5 Miata RF Grand Touring",
+  "price": 17100.0,
+  "miles": 63272,
+  "exterior_color": "Soul Red Crystal",
+  "vdp_url": "",
+  "dom": 72,
+  "seller_type": "dealer",
+  "carfax_clean_title": null,
+  "carfax_1_owner": null,
+  "dealer": {
+   "name": "Demo Motors Chicago",
+   "city": "Chicago",
+   "state": "IL",
+   "zip": "00000",
+   "latitude": "41.88",
+   "longitude": "-87.63",
+   "dealer_type": "franchise"
+  },
+  "build": {
+   "year": 2021,
+   "make": "Mazda",
+   "model": "MX-5 Miata RF",
+   "trim": "Grand Touring",
+   "transmission": "",
+   "body_type": "Convertible"
+  },
+  "media": {
+   "photo_links": []
+  }
+ },
+ {
+  "id": "demo8",
+  "vin": "DEMOJM1NDAM000008",
+  "heading": "2021 Mazda MX-5 Miata RF Club",
+  "price": 17300.0,
+  "miles": 84008,
+  "exterior_color": "Soul Red Crystal",
+  "vdp_url": "",
+  "dom": 35,
+  "seller_type": "dealer",
+  "carfax_clean_title": false,
+  "carfax_1_owner": false,
+  "dealer": {
+   "name": "Demo Motors Louisville",
+   "city": "Louisville",
+   "state": "KY",
+   "zip": "00000",
+   "latitude": "38.25",
+   "longitude": "-85.76",
+   "dealer_type": "franchise"
+  },
+  "build": {
+   "year": 2021,
+   "make": "Mazda",
+   "model": "MX-5 Miata RF",
+   "trim": "Club",
+   "transmission": "",
+   "body_type": "Convertible"
+  },
+  "media": {
+   "photo_links": []
+  }
+ },
+ {
+  "id": "demo9",
+  "vin": "DEMOJM1NDAM000009",
+  "heading": "2019 Mazda MX-5 Miata RF Grand Touring",
+  "price": 15800.0,
+  "miles": 83752,
+  "exterior_color": "Snowflake White",
+  "vdp_url": "",
+  "dom": 50,
+  "seller_type": "dealer",
+  "carfax_clean_title": null,
+  "carfax_1_owner": true,
+  "dealer": {
+   "name": "Demo Motors Charleston",
+   "city": "Charleston",
+   "state": "WV",
+   "zip": "00000",
+   "latitude": "38.35",
+   "longitude": "-81.63",
+   "dealer_type": "franchise"
+  },
+  "build": {
+   "year": 2019,
+   "make": "Mazda",
+   "model": "MX-5 Miata RF",
+   "trim": "Grand Touring",
+   "transmission": "Automatic",
+   "body_type": "Convertible"
+  },
+  "media": {
+   "photo_links": []
+  }
+ },
+ {
+  "id": "demo10",
+  "vin": "DEMOJM1NDAM000010",
+  "heading": "2023 Mazda MX-5 Miata RF Grand Touring 6-Speed Manual",
+  "price": 18300.0,
+  "miles": 88074,
+  "exterior_color": "Snowflake White",
+  "vdp_url": "",
+  "dom": 17,
+  "seller_type": "dealer",
+  "carfax_clean_title": true,
+  "carfax_1_owner": null,
+  "dealer": {
+   "name": "Demo Motors Lexington",
+   "city": "Lexington",
+   "state": "KY",
+   "zip": "00000",
+   "latitude": "38.03",
+   "longitude": "-84.49",
+   "dealer_type": "franchise"
+  },
+  "build": {
+   "year": 2023,
+   "make": "Mazda",
+   "model": "MX-5 Miata RF",
+   "trim": "Grand Touring",
+   "transmission": "Manual",
+   "body_type": "Convertible"
+  },
+  "media": {
+   "photo_links": []
+  }
+ },
+ {
+  "id": "demo11",
+  "vin": "DEMOJM1NDAM000011",
+  "heading": "2022 Mazda MX-5 Miata RF Grand Touring 6-Speed Manual",
+  "price": 23500.0,
+  "miles": 29805,
+  "exterior_color": "Machine Gray",
+  "vdp_url": "",
+  "dom": 56,
+  "seller_type": "dealer",
+  "carfax_clean_title": null,
+  "carfax_1_owner": false,
+  "dealer": {
+   "name": "Demo Motors Roanoke",
+   "city": "Roanoke",
+   "state": "VA",
+   "zip": "00000",
+   "latitude": "37.27",
+   "longitude": "-79.94",
+   "dealer_type": "franchise"
+  },
+  "build": {
+   "year": 2022,
+   "make": "Mazda",
+   "model": "MX-5 Miata RF",
+   "trim": "Grand Touring",
+   "transmission": "Manual",
+   "body_type": "Convertible"
+  },
+  "media": {
+   "photo_links": []
+  }
+ },
+ {
+  "id": "demo12",
+  "vin": "DEMOJM1NDAM000012",
+  "heading": "2022 Mazda MX-5 Miata RF Grand Touring",
+  "price": 21100.0,
+  "miles": 38245,
+  "exterior_color": "Machine Gray",
+  "vdp_url": "",
+  "dom": 30,
+  "seller_type": "dealer",
+  "carfax_clean_title": true,
+  "carfax_1_owner": true,
+  "dealer": {
+   "name": "Demo Motors Cincinnati",
+   "city": "Cincinnati",
+   "state": "OH",
+   "zip": "00000",
+   "latitude": "39.1",
+   "longitude": "-84.51",
+   "dealer_type": "franchise"
+  },
+  "build": {
+   "year": 2022,
+   "make": "Mazda",
+   "model": "MX-5 Miata RF",
+   "trim": "Grand Touring",
+   "transmission": "",
+   "body_type": "Convertible"
+  },
+  "media": {
+   "photo_links": []
+  }
+ },
+ {
+  "id": "demo13",
+  "vin": "DEMOJM1NDAM000013",
+  "heading": "2023 Mazda MX-5 Miata RF Club",
+  "price": 21900.0,
+  "miles": 42438,
+  "exterior_color": "Snowflake White",
+  "vdp_url": "",
+  "dom": 79,
+  "seller_type": "dealer",
+  "carfax_clean_title": null,
+  "carfax_1_owner": true,
+  "dealer": {
+   "name": "Demo Motors Cincinnati",
+   "city": "Cincinnati",
+   "state": "OH",
+   "zip": "00000",
+   "latitude": "39.1",
+   "longitude": "-84.51",
+   "dealer_type": "franchise"
+  },
+  "build": {
+   "year": 2023,
+   "make": "Mazda",
+   "model": "MX-5 Miata RF",
+   "trim": "Club",
+   "transmission": "Manual",
+   "body_type": "Convertible"
+  },
+  "media": {
+   "photo_links": []
+  }
+ },
+ {
+  "id": "demo14",
+  "vin": "DEMOJM1NDAM000014",
+  "heading": "2019 Mazda MX-5 Miata RF Grand Touring",
+  "price": 15900.0,
+  "miles": 60175,
+  "exterior_color": "Jet Black",
+  "vdp_url": "",
+  "dom": 82,
+  "seller_type": "dealer",
+  "carfax_clean_title": false,
+  "carfax_1_owner": true,
+  "dealer": {
+   "name": "Demo Motors Louisville",
+   "city": "Louisville",
+   "state": "KY",
+   "zip": "00000",
+   "latitude": "38.25",
+   "longitude": "-85.76",
+   "dealer_type": "franchise"
+  },
+  "build": {
+   "year": 2019,
+   "make": "Mazda",
+   "model": "MX-5 Miata RF",
+   "trim": "Grand Touring",
+   "transmission": "",
+   "body_type": "Convertible"
+  },
+  "media": {
+   "photo_links": []
+  }
+ },
+ {
+  "id": "demo15",
+  "vin": "DEMOJM1NDAM000015",
+  "heading": "2020 Mazda MX-5 Miata RF Grand Touring",
+  "price": 16000.0,
+  "miles": 65753,
+  "exterior_color": "Soul Red Crystal",
+  "vdp_url": "",
+  "dom": 1,
+  "seller_type": "dealer",
+  "carfax_clean_title": true,
+  "carfax_1_owner": false,
+  "dealer": {
+   "name": "Demo Motors Nashville",
+   "city": "Nashville",
+   "state": "TN",
+   "zip": "00000",
+   "latitude": "36.16",
+   "longitude": "-86.78",
+   "dealer_type": "franchise"
+  },
+  "build": {
+   "year": 2020,
+   "make": "Mazda",
+   "model": "MX-5 Miata RF",
+   "trim": "Grand Touring",
+   "transmission": "Manual",
+   "body_type": "Convertible"
+  },
+  "media": {
+   "photo_links": []
+  }
+ },
+ {
+  "id": "demo16",
+  "vin": "DEMOJM1NDAM000016",
+  "heading": "2019 Mazda MX-5 Miata RF Grand Touring",
+  "price": 22000.0,
+  "miles": 17216,
+  "exterior_color": "Snowflake White",
+  "vdp_url": "",
+  "dom": 45,
+  "seller_type": "dealer",
+  "carfax_clean_title": null,
+  "carfax_1_owner": null,
+  "dealer": {
+   "name": "Demo Motors St. Louis",
+   "city": "St. Louis",
+   "state": "MO",
+   "zip": "00000",
+   "latitude": "38.63",
+   "longitude": "-90.2",
+   "dealer_type": "franchise"
+  },
+  "build": {
+   "year": 2019,
+   "make": "Mazda",
+   "model": "MX-5 Miata RF",
+   "trim": "Grand Touring",
+   "transmission": "Manual",
+   "body_type": "Convertible"
+  },
+  "media": {
+   "photo_links": []
+  }
+ },
+ {
+  "id": "demo17",
+  "vin": "DEMOJM1NDAM000017",
+  "heading": "2019 Mazda MX-5 Miata RF Grand Touring",
+  "price": 15400.0,
+  "miles": 69078,
+  "exterior_color": "Soul Red Crystal",
+  "vdp_url": "",
+  "dom": 19,
+  "seller_type": "dealer",
+  "carfax_clean_title": true,
+  "carfax_1_owner": false,
+  "dealer": {
+   "name": "Demo Motors Indianapolis",
+   "city": "Indianapolis",
+   "state": "IN",
+   "zip": "00000",
+   "latitude": "39.77",
+   "longitude": "-86.16",
+   "dealer_type": "franchise"
+  },
+  "build": {
+   "year": 2019,
+   "make": "Mazda",
+   "model": "MX-5 Miata RF",
+   "trim": "Grand Touring",
+   "transmission": "",
+   "body_type": "Convertible"
+  },
+  "media": {
+   "photo_links": []
+  }
+ },
+ {
+  "id": "demo18",
+  "vin": "DEMOJM1NDAM000018",
+  "heading": "2021 Mazda MX-5 Miata RF Club",
+  "price": 18700.0,
+  "miles": 70733,
+  "exterior_color": "Soul Red Crystal",
+  "vdp_url": "",
+  "dom": 27,
+  "seller_type": "dealer",
+  "carfax_clean_title": null,
+  "carfax_1_owner": true,
+  "dealer": {
+   "name": "Demo Motors Cincinnati",
+   "city": "Cincinnati",
+   "state": "OH",
+   "zip": "00000",
+   "latitude": "39.1",
+   "longitude": "-84.51",
+   "dealer_type": "franchise"
+  },
+  "build": {
+   "year": 2021,
+   "make": "Mazda",
+   "model": "MX-5 Miata RF",
+   "trim": "Club",
+   "transmission": "Automatic",
+   "body_type": "Convertible"
+  },
+  "media": {
+   "photo_links": []
+  }
+ },
+ {
+  "id": "demo19",
+  "vin": "DEMOJM1NDAM000019",
+  "heading": "2019 Mazda MX-5 Miata RF Club",
+  "price": 19600.0,
+  "miles": 19928,
+  "exterior_color": "Snowflake White",
+  "vdp_url": "",
+  "dom": 22,
+  "seller_type": "dealer",
+  "carfax_clean_title": null,
+  "carfax_1_owner": true,
+  "dealer": {
+   "name": "Demo Motors Indianapolis",
+   "city": "Indianapolis",
+   "state": "IN",
+   "zip": "00000",
+   "latitude": "39.77",
+   "longitude": "-86.16",
+   "dealer_type": "franchise"
+  },
+  "build": {
+   "year": 2019,
+   "make": "Mazda",
+   "model": "MX-5 Miata RF",
+   "trim": "Club",
+   "transmission": "Automatic",
+   "body_type": "Convertible"
+  },
+  "media": {
+   "photo_links": []
+  }
+ },
+ {
+  "id": "demo20",
+  "vin": "DEMOJM1NDAM000020",
+  "heading": "2021 Mazda MX-5 Miata RF Club",
+  "price": 16900.0,
+  "miles": 88377,
+  "exterior_color": "Jet Black",
+  "vdp_url": "",
+  "dom": 30,
+  "seller_type": "dealer",
+  "carfax_clean_title": true,
+  "carfax_1_owner": false,
+  "dealer": {
+   "name": "Demo Motors Columbus",
+   "city": "Columbus",
+   "state": "OH",
+   "zip": "00000",
+   "latitude": "39.96",
+   "longitude": "-83.0",
+   "dealer_type": "franchise"
+  },
+  "build": {
+   "year": 2021,
+   "make": "Mazda",
+   "model": "MX-5 Miata RF",
+   "trim": "Club",
+   "transmission": "Manual",
+   "body_type": "Convertible"
+  },
+  "media": {
+   "photo_links": []
+  }
+ },
+ {
+  "id": "demo21",
+  "vin": "DEMOJM1NDAM000021",
+  "heading": "2023 Mazda MX-5 Miata RF Grand Touring 6-Speed Manual",
+  "price": 28900.0,
+  "miles": 11661,
+  "exterior_color": "Snowflake White",
+  "vdp_url": "",
+  "dom": 58,
+  "seller_type": "dealer",
+  "carfax_clean_title": null,
+  "carfax_1_owner": null,
+  "dealer": {
+   "name": "Demo Motors Charleston",
+   "city": "Charleston",
+   "state": "WV",
+   "zip": "00000",
+   "latitude": "38.35",
+   "longitude": "-81.63",
+   "dealer_type": "franchise"
+  },
+  "build": {
+   "year": 2023,
+   "make": "Mazda",
+   "model": "MX-5 Miata RF",
+   "trim": "Grand Touring",
+   "transmission": "Manual",
+   "body_type": "Convertible"
+  },
+  "media": {
+   "photo_links": []
+  }
+ },
+ {
+  "id": "demo22",
+  "vin": "DEMOJM1NDAM000022",
+  "heading": "2019 Mazda MX-5 Miata RF Grand Touring 6-Speed Manual",
+  "price": 18200.0,
+  "miles": 37733,
+  "exterior_color": "Soul Red Crystal",
+  "vdp_url": "",
+  "dom": 62,
+  "seller_type": "dealer",
+  "carfax_clean_title": null,
+  "carfax_1_owner": false,
+  "dealer": {
+   "name": "Demo Motors Nashville",
+   "city": "Nashville",
+   "state": "TN",
+   "zip": "00000",
+   "latitude": "36.16",
+   "longitude": "-86.78",
+   "dealer_type": "franchise"
+  },
+  "build": {
+   "year": 2019,
+   "make": "Mazda",
+   "model": "MX-5 Miata RF",
+   "trim": "Grand Touring",
+   "transmission": "Manual",
+   "body_type": "Convertible"
+  },
+  "media": {
+   "photo_links": []
+  }
+ },
+ {
+  "id": "demo23",
+  "vin": "DEMOJM1NDAM000023",
+  "heading": "2019 Mazda MX-5 Miata RF Club",
+  "price": 16200.0,
+  "miles": 58926,
+  "exterior_color": "Machine Gray",
+  "vdp_url": "",
+  "dom": 56,
+  "seller_type": "dealer",
+  "carfax_clean_title": null,
+  "carfax_1_owner": true,
+  "dealer": {
+   "name": "Demo Motors Columbus",
+   "city": "Columbus",
+   "state": "OH",
+   "zip": "00000",
+   "latitude": "39.96",
+   "longitude": "-83.0",
+   "dealer_type": "franchise"
+  },
+  "build": {
+   "year": 2019,
+   "make": "Mazda",
+   "model": "MX-5 Miata RF",
+   "trim": "Club",
+   "transmission": "Manual",
+   "body_type": "Convertible"
+  },
+  "media": {
+   "photo_links": []
+  }
+ },
+ {
+  "id": "demo24",
+  "vin": "DEMOJM1NDAM000024",
+  "heading": "2022 Mazda MX-5 Miata RF Grand Touring",
+  "price": 26100.0,
+  "miles": 19130,
+  "exterior_color": "Machine Gray",
+  "vdp_url": "",
+  "dom": 4,
+  "seller_type": "dealer",
+  "carfax_clean_title": true,
+  "carfax_1_owner": false,
+  "dealer": {
+   "name": "Demo Motors Cincinnati",
+   "city": "Cincinnati",
+   "state": "OH",
+   "zip": "00000",
+   "latitude": "39.1",
+   "longitude": "-84.51",
+   "dealer_type": "franchise"
+  },
+  "build": {
+   "year": 2022,
+   "make": "Mazda",
+   "model": "MX-5 Miata RF",
+   "trim": "Grand Touring",
+   "transmission": "",
+   "body_type": "Convertible"
+  },
+  "media": {
+   "photo_links": []
+  }
+ },
+ {
+  "id": "demo25",
+  "vin": "DEMOJM1NDAM000025",
+  "heading": "2023 Mazda MX-5 Miata RF Club",
+  "price": 20500.0,
+  "miles": 88160,
+  "exterior_color": "Snowflake White",
+  "vdp_url": "",
+  "dom": 20,
+  "seller_type": "dealer",
+  "carfax_clean_title": true,
+  "carfax_1_owner": true,
+  "dealer": {
+   "name": "Demo Motors Charleston",
+   "city": "Charleston",
+   "state": "WV",
+   "zip": "00000",
+   "latitude": "38.35",
+   "longitude": "-81.63",
+   "dealer_type": "franchise"
+  },
+  "build": {
+   "year": 2023,
+   "make": "Mazda",
+   "model": "MX-5 Miata RF",
+   "trim": "Club",
+   "transmission": "Manual",
+   "body_type": "Convertible"
+  },
+  "media": {
+   "photo_links": []
+  }
+ },
+ {
+  "id": "demo26",
+  "vin": "DEMOJM1NDAM000026",
+  "heading": "2019 Mazda MX-5 Miata RF Club",
+  "price": 14400.0,
+  "miles": 77020,
+  "exterior_color": "Machine Gray",
+  "vdp_url": "",
+  "dom": 28,
+  "seller_type": "dealer",
+  "carfax_clean_title": true,
+  "carfax_1_owner": null,
+  "dealer": {
+   "name": "Demo Motors Cincinnati",
+   "city": "Cincinnati",
+   "state": "OH",
+   "zip": "00000",
+   "latitude": "39.1",
+   "longitude": "-84.51",
+   "dealer_type": "franchise"
+  },
+  "build": {
+   "year": 2019,
+   "make": "Mazda",
+   "model": "MX-5 Miata RF",
+   "trim": "Club",
+   "transmission": "Manual",
+   "body_type": "Convertible"
+  },
+  "media": {
+   "photo_links": []
+  }
+ },
+ {
+  "id": "demo27",
+  "vin": "DEMOJM1NDAM000027",
+  "heading": "2020 Mazda MX-5 Miata RF Grand Touring",
+  "price": 15000.0,
+  "miles": 84865,
+  "exterior_color": "Machine Gray",
+  "vdp_url": "",
+  "dom": 8,
+  "seller_type": "dealer",
+  "carfax_clean_title": null,
+  "carfax_1_owner": null,
+  "dealer": {
+   "name": "Demo Motors Roanoke",
+   "city": "Roanoke",
+   "state": "VA",
+   "zip": "00000",
+   "latitude": "37.27",
+   "longitude": "-79.94",
+   "dealer_type": "franchise"
+  },
+  "build": {
+   "year": 2020,
+   "make": "Mazda",
+   "model": "MX-5 Miata RF",
+   "trim": "Grand Touring",
+   "transmission": "Manual",
+   "body_type": "Convertible"
+  },
+  "media": {
+   "photo_links": []
+  }
+ },
+ {
+  "id": "demo28",
+  "vin": "DEMOJM1NDAM000028",
+  "heading": "2022 Mazda MX-5 Miata RF Club 6-Speed Manual",
+  "price": 16800.0,
+  "miles": 77707,
+  "exterior_color": "Jet Black",
+  "vdp_url": "",
+  "dom": 24,
+  "seller_type": "dealer",
+  "carfax_clean_title": true,
+  "carfax_1_owner": true,
+  "dealer": {
+   "name": "Demo Motors Roanoke",
+   "city": "Roanoke",
+   "state": "VA",
+   "zip": "00000",
+   "latitude": "37.27",
+   "longitude": "-79.94",
+   "dealer_type": "franchise"
+  },
+  "build": {
+   "year": 2022,
+   "make": "Mazda",
+   "model": "MX-5 Miata RF",
+   "trim": "Club",
+   "transmission": "Manual",
+   "body_type": "Convertible"
+  },
+  "media": {
+   "photo_links": []
+  }
+ },
+ {
+  "id": "demo29",
+  "vin": "DEMOJM1NDAM000029",
+  "heading": "2020 Mazda MX-5 Miata RF Grand Touring",
+  "price": 16100.0,
+  "miles": 89146,
+  "exterior_color": "Soul Red Crystal",
+  "vdp_url": "",
+  "dom": 42,
+  "seller_type": "dealer",
+  "carfax_clean_title": false,
+  "carfax_1_owner": true,
+  "dealer": {
+   "name": "Demo Motors Roanoke",
+   "city": "Roanoke",
+   "state": "VA",
+   "zip": "00000",
+   "latitude": "37.27",
+   "longitude": "-79.94",
+   "dealer_type": "franchise"
+  },
+  "build": {
+   "year": 2020,
+   "make": "Mazda",
+   "model": "MX-5 Miata RF",
+   "trim": "Grand Touring",
+   "transmission": "",
+   "body_type": "Convertible"
+  },
+  "media": {
+   "photo_links": []
+  }
+ },
+ {
+  "id": "demo30",
+  "vin": "DEMOJM1NDAM000030",
+  "heading": "2019 Mazda MX-5 Miata RF Grand Touring",
+  "price": 15800.0,
+  "miles": 44296,
+  "exterior_color": "Soul Red Crystal",
+  "vdp_url": "",
+  "dom": 9,
+  "seller_type": "dealer",
+  "carfax_clean_title": false,
+  "carfax_1_owner": null,
+  "dealer": {
+   "name": "Demo Motors Louisville",
+   "city": "Louisville",
+   "state": "KY",
+   "zip": "00000",
+   "latitude": "38.25",
+   "longitude": "-85.76",
+   "dealer_type": "franchise"
+  },
+  "build": {
+   "year": 2019,
+   "make": "Mazda",
+   "model": "MX-5 Miata RF",
+   "trim": "Grand Touring",
+   "transmission": "Manual",
+   "body_type": "Convertible"
+  },
+  "media": {
+   "photo_links": []
+  }
+ },
+ {
+  "id": "demo31",
+  "vin": "DEMOJM1NDAM000031",
+  "heading": "2020 Mazda MX-5 Miata RF Club",
+  "price": 16100.0,
+  "miles": 67289,
+  "exterior_color": "Machine Gray",
+  "vdp_url": "",
+  "dom": 90,
+  "seller_type": "dealer",
+  "carfax_clean_title": null,
+  "carfax_1_owner": false,
+  "dealer": {
+   "name": "Demo Motors Charleston",
+   "city": "Charleston",
+   "state": "WV",
+   "zip": "00000",
+   "latitude": "38.35",
+   "longitude": "-81.63",
+   "dealer_type": "franchise"
+  },
+  "build": {
+   "year": 2020,
+   "make": "Mazda",
+   "model": "MX-5 Miata RF",
+   "trim": "Club",
+   "transmission": "Automatic",
+   "body_type": "Convertible"
+  },
+  "media": {
+   "photo_links": []
+  }
+ },
+ {
+  "id": "demo32",
+  "vin": "DEMOJM1NDAM000032",
+  "heading": "2020 Mazda MX-5 Miata RF Grand Touring",
+  "price": 16100.0,
+  "miles": 62609,
+  "exterior_color": "Machine Gray",
+  "vdp_url": "",
+  "dom": 55,
+  "seller_type": "dealer",
+  "carfax_clean_title": true,
+  "carfax_1_owner": true,
+  "dealer": {
+   "name": "Demo Motors Charleston",
+   "city": "Charleston",
+   "state": "WV",
+   "zip": "00000",
+   "latitude": "38.35",
+   "longitude": "-81.63",
+   "dealer_type": "franchise"
+  },
+  "build": {
+   "year": 2020,
+   "make": "Mazda",
+   "model": "MX-5 Miata RF",
+   "trim": "Grand Touring",
+   "transmission": "Manual",
+   "body_type": "Convertible"
+  },
+  "media": {
+   "photo_links": []
+  }
+ },
+ {
+  "id": "demo33",
+  "vin": "DEMOJM1NDAM000033",
+  "heading": "2021 Mazda MX-5 Miata RF Grand Touring",
+  "price": 18200.0,
+  "miles": 55996,
+  "exterior_color": "Machine Gray",
+  "vdp_url": "",
+  "dom": 13,
+  "seller_type": "dealer",
+  "carfax_clean_title": false,
+  "carfax_1_owner": null,
+  "dealer": {
+   "name": "Demo Motors Cincinnati",
+   "city": "Cincinnati",
+   "state": "OH",
+   "zip": "00000",
+   "latitude": "39.1",
+   "longitude": "-84.51",
+   "dealer_type": "franchise"
+  },
+  "build": {
+   "year": 2021,
+   "make": "Mazda",
+   "model": "MX-5 Miata RF",
+   "trim": "Grand Touring",
+   "transmission": "Manual",
+   "body_type": "Convertible"
+  },
+  "media": {
+   "photo_links": []
+  }
+ },
+ {
+  "id": "demo34",
+  "vin": "DEMOJM1NDAM000034",
+  "heading": "2020 Mazda MX-5 Miata RF Club",
+  "price": 20400.0,
+  "miles": 29163,
+  "exterior_color": "Jet Black",
+  "vdp_url": "",
+  "dom": 26,
+  "seller_type": "dealer",
+  "carfax_clean_title": null,
+  "carfax_1_owner": null,
+  "dealer": {
+   "name": "Demo Motors Roanoke",
+   "city": "Roanoke",
+   "state": "VA",
+   "zip": "00000",
+   "latitude": "37.27",
+   "longitude": "-79.94",
+   "dealer_type": "franchise"
+  },
+  "build": {
+   "year": 2020,
+   "make": "Mazda",
+   "model": "MX-5 Miata RF",
+   "trim": "Club",
+   "transmission": "Manual",
+   "body_type": "Convertible"
+  },
+  "media": {
+   "photo_links": []
+  }
+ },
+ {
+  "id": "demo35",
+  "vin": "DEMOJM1NDAM000035",
+  "heading": "2019 Mazda MX-5 Miata RF Club",
+  "price": 18800.0,
+  "miles": 10553,
+  "exterior_color": "Jet Black",
+  "vdp_url": "",
+  "dom": 3,
+  "seller_type": "dealer",
+  "carfax_clean_title": false,
+  "carfax_1_owner": null,
+  "dealer": {
+   "name": "Demo Motors Charleston",
+   "city": "Charleston",
+   "state": "WV",
+   "zip": "00000",
+   "latitude": "38.35",
+   "longitude": "-81.63",
+   "dealer_type": "franchise"
+  },
+  "build": {
+   "year": 2019,
+   "make": "Mazda",
+   "model": "MX-5 Miata RF",
+   "trim": "Club",
+   "transmission": "Automatic",
+   "body_type": "Convertible"
+  },
+  "media": {
+   "photo_links": []
+  }
+ },
+ {
+  "id": "demo36",
+  "vin": "DEMOJM1NDAM000036",
+  "heading": "2021 Mazda MX-5 Miata RF Club",
+  "price": 24200.0,
+  "miles": 22791,
+  "exterior_color": "Soul Red Crystal",
+  "vdp_url": "",
+  "dom": 11,
+  "seller_type": "dealer",
+  "carfax_clean_title": null,
+  "carfax_1_owner": null,
+  "dealer": {
+   "name": "Demo Motors Columbus",
+   "city": "Columbus",
+   "state": "OH",
+   "zip": "00000",
+   "latitude": "39.96",
+   "longitude": "-83.0",
+   "dealer_type": "franchise"
+  },
+  "build": {
+   "year": 2021,
+   "make": "Mazda",
+   "model": "MX-5 Miata RF",
+   "trim": "Club",
+   "transmission": "Manual",
+   "body_type": "Convertible"
+  },
+  "media": {
+   "photo_links": []
+  }
+ },
+ {
+  "id": "demo37",
+  "vin": "DEMOJM1NDAM000037",
+  "heading": "2019 Mazda MX-5 Miata RF Grand Touring",
+  "price": 20900.0,
+  "miles": 24981,
+  "exterior_color": "Snowflake White",
+  "vdp_url": "",
+  "dom": 52,
+  "seller_type": "dealer",
+  "carfax_clean_title": true,
+  "carfax_1_owner": false,
+  "dealer": {
+   "name": "Demo Motors Chicago",
+   "city": "Chicago",
+   "state": "IL",
+   "zip": "00000",
+   "latitude": "41.88",
+   "longitude": "-87.63",
+   "dealer_type": "franchise"
+  },
+  "build": {
+   "year": 2019,
+   "make": "Mazda",
+   "model": "MX-5 Miata RF",
+   "trim": "Grand Touring",
+   "transmission": "Automatic",
+   "body_type": "Convertible"
+  },
+  "media": {
+   "photo_links": []
+  }
+ },
+ {
+  "id": "demo38",
+  "vin": "DEMOJM1NDAM000038",
+  "heading": "2023 Mazda MX-5 Miata RF Club",
+  "price": 23800.0,
+  "miles": 19725,
+  "exterior_color": "Machine Gray",
+  "vdp_url": "",
+  "dom": 55,
+  "seller_type": "dealer",
+  "carfax_clean_title": true,
+  "carfax_1_owner": null,
+  "dealer": {
+   "name": "Demo Motors Pittsburgh",
+   "city": "Pittsburgh",
+   "state": "PA",
+   "zip": "00000",
+   "latitude": "40.44",
+   "longitude": "-79.99",
+   "dealer_type": "franchise"
+  },
+  "build": {
+   "year": 2023,
+   "make": "Mazda",
+   "model": "MX-5 Miata RF",
+   "trim": "Club",
+   "transmission": "Automatic",
+   "body_type": "Convertible"
+  },
+  "media": {
+   "photo_links": []
+  }
+ },
+ {
+  "id": "demo39",
+  "vin": "DEMOJM1NDAM000039",
+  "heading": "2019 Mazda MX-5 Miata RF Club 6-Speed Manual",
+  "price": 15000.0,
+  "miles": 42151,
+  "exterior_color": "Soul Red Crystal",
+  "vdp_url": "",
+  "dom": 59,
+  "seller_type": "dealer",
+  "carfax_clean_title": true,
+  "carfax_1_owner": null,
+  "dealer": {
+   "name": "Demo Motors Columbus",
+   "city": "Columbus",
+   "state": "OH",
+   "zip": "00000",
+   "latitude": "39.96",
+   "longitude": "-83.0",
+   "dealer_type": "franchise"
+  },
+  "build": {
+   "year": 2019,
+   "make": "Mazda",
+   "model": "MX-5 Miata RF",
+   "trim": "Club",
+   "transmission": "Manual",
+   "body_type": "Convertible"
+  },
+  "media": {
+   "photo_links": []
+  }
+ }
+]

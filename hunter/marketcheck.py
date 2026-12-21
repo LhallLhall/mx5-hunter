@@ -1,0 +1,134 @@
+"""MarketCheck API source: active used-car inventory + optional price prediction."""
+from .http import ApiError, get_json
+
+BASE = "https://api.marketcheck.com/v2"
+ROWS = 50
+
+
+class Client:
+    def __init__(self, api_key: str, log=print):
+        self.key = api_key
+        self.calls = 0
+        self.log = log
+        self.price_endpoint_ok = True
+        self.warnings: list[str] = []
+
+    def probe(self, cfg: dict) -> dict:
+        """1 call: show how MarketCheck labels models/trims/bodies/transmissions in the region."""
+        s = cfg["search"]
+        return self._get("/search/car/active", {
+            "make": "Mazda", "year_range": f"{s['year_min']}-2035", "car_type": "used",
+            "zip": s["home_zip"], "radius": s["radius_miles"], "state": ",".join(s["states"]),
+            "rows": 1, "facets": "model|0|50,trim|0|50,body_type|0|50,transmission|0|50,state|0|20"})
+
+    def _get(self, path: str, params: dict):
+        self.calls += 1
+        return get_json(f"{BASE}{path}", {"api_key": self.key, **params})
+
+    def search(self, cfg: dict) -> list[dict]:
+        s, comps = cfg["search"], cfg["comps"]
+        base = {
+            "make": "Mazda",
+            "year_range": f"{s['year_min']}-2035",
+            "miles_range": f"0-{comps['miles_max']}",
+            "car_type": "used",
+            "zip": s["home_zip"],
+            "radius": s["radius_miles"],
+            "state": ",".join(s["states"]),
+            "rows": ROWS,
+            "sort_by": "price",
+            "sort_order": "asc",
+        }
+        # Try the RF model name first (small result set); fall back to all MX-5s + local RF filter.
+        for model in ("MX-5 Miata RF", "MX-5 Miata"):
+            listings = self._paged({**base, "model": model}, comps["max_pages"])
+            if listings:
+                return listings
+        return []
+
+    def _paged(self, params: dict, max_pages: int) -> list[dict]:
+        out: list[dict] = []
+        try:
+            first = self._get("/search/car/active", {**params, "start": 0})
+        except ApiError as e:
+            if e.status in (400, 422) and "radius" in e.body.lower():
+                self.log(f"  radius {params['radius']} rejected by plan; retrying state-only search")
+                params = {k: v for k, v in params.items() if k != "radius"}
+                first = self._get("/search/car/active", {**params, "start": 0})
+            else:
+                raise
+        total = first.get("num_found", 0)
+        out.extend(first.get("listings", []))
+        page = 1
+        while len(out) < total and page < max_pages:
+            data = self._get("/search/car/active", {**params, "start": page * ROWS})
+            batch = data.get("listings", [])
+            if not batch:
+                break
+            out.extend(batch)
+            page += 1
+        if total > len(out):
+            w = f"Only {len(out)} of {total} listings fetched (page cap) - results may be incomplete; raise comps.max_pages"
+            self.warnings.append(w)
+            self.log("  WARNING: " + w)
+        return out
+
+    def predict_price(self, vin: str, miles: int, dealer_type: str | None, zip_code: str) -> float | None:
+        if not self.price_endpoint_ok:
+            return None
+        try:
+            data = self._get("/predict/car/us/marketcheck_price", {
+                "vin": vin, "miles": miles, "zip": zip_code,
+                "dealer_type": dealer_type if dealer_type in ("franchise", "independent") else "independent",
+            })
+        except ApiError as e:
+            if e.status in (401, 403):
+                self.log("  MarketCheck Price not on this plan; using local comps model only")
+                self.price_endpoint_ok = False
+            else:
+                self.log(f"  price prediction failed for {vin}: {e}")
+            return None
+        p = data.get("marketcheck_price")
+        return float(p) if p else None
+
+
+def normalize(raw: dict) -> dict:
+    b = raw.get("build") or {}
+    d = raw.get("dealer") or {}
+    media = raw.get("media") or {}
+    photos = media.get("photo_links_cached") or media.get("photo_links") or []
+
+    def fnum(x):
+        try:
+            return float(x)
+        except (TypeError, ValueError):
+            return None
+
+    return {
+        "vin": (raw.get("vin") or "").upper(),
+        "heading": raw.get("heading") or "",
+        "price": fnum(raw.get("price")),
+        "miles": fnum(raw.get("miles")),
+        "year": int(b["year"]) if b.get("year") else None,
+        "model": b.get("model") or "",
+        "trim": b.get("trim") or "",
+        "version": b.get("version") or "",
+        "transmission": b.get("transmission") or "",
+        "body_type": b.get("body_type") or "",
+        "color": raw.get("exterior_color") or raw.get("base_ext_color") or "",
+        "dealer_name": d.get("name") or "",
+        "dealer_type": d.get("dealer_type"),
+        "seller_type": raw.get("seller_type"),
+        "city": d.get("city") or "",
+        "state": d.get("state") or "",
+        "zip": d.get("zip") or "",
+        "lat": fnum(d.get("latitude")),
+        "lon": fnum(d.get("longitude")),
+        "dist": fnum(raw.get("dist")),
+        "url": raw.get("vdp_url") or "",
+        "photo": photos[0] if photos else "",
+        "carfax_clean_title": raw.get("carfax_clean_title"),
+        "carfax_1_owner": raw.get("carfax_1_owner"),
+        "dom": raw.get("dom"),
+        "source": raw.get("source") or "",
+    }

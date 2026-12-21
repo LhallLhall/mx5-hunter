@@ -1,0 +1,6 @@
+.env
+.env.bak
+data/demo.db
+output/
+logs/
+__pycache__/
