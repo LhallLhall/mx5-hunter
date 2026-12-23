@@ -169,10 +169,43 @@ def write(path: Path, rows: list[dict], meta: dict, demo: bool = False) -> Path:
     return path
 
 
-def email_html(items: list[dict], dashboard_path) -> str:
-    li = "".join(
-        f"<li><b>[{d['tier']}] {d['year']} RF {html.escape(d['trim'])}</b> - ${d['price']:,.0f}, "
-        f"{d['miles']:,.0f} mi, {d['dist'] or 0:,.0f} mi away ({html.escape(d['city'])}, {d['state']}) "
-        f"- {'NEW' if d['status']=='new' else 'PRICE DROP'} "
-        f"{'<a href=\"'+html.escape(d['url'])+'\">listing</a>' if d['url'] else ''}</li>" for d in items)
-    return f"<h2>MX-5 RF Hunter</h2><ul>{li}</ul><p>Full dashboard: <a href=\"{html.escape(str(dashboard_path))}\">{html.escape(str(dashboard_path))}</a></p>"
+def email_subject(rows: list[dict], alerts: list[dict]) -> str:
+    if alerts:
+        return f"MX-5 RF Hunter: {len(alerts)} new or price-drop match(es)"
+    return f"MX-5 RF Hunter: nothing new ({sum(1 for r in rows if not r['gone'])} cars)"
+
+
+def _email_item(d: dict, label: str = "") -> str:
+    link = f' <a href="{html.escape(d["url"])}">listing</a>' if d.get("url") else ""
+    tier = "" if d["gone"] else f"[{d['tier']}] "
+    tail = f" - {label}" if label else ""
+    return (f"<li><b>{tier}{d['year']} RF {html.escape(d['trim'] or '')}</b> - ${d['price']:,.0f}, "
+            f"{d['miles']:,.0f} mi ({html.escape(d['city'] or '')}, {html.escape(d['state'] or '')}){tail}{link}</li>")
+
+
+def _change_label(d: dict) -> str:
+    if d["gone"]:
+        return "REMOVED"
+    if d["status"] == "new":
+        return "NEW"
+    word = "PRICE DROP" if d["status"] == "price_drop" else "PRICE UP"
+    return f"{word} from ${d['prev_price']:,.0f}"
+
+
+def email_html(rows: list[dict], alerts: list[dict], dashboard_path, warnings=(), top_n: int = 5) -> str:
+    """Daily summary: alert-worthy cars, other changes, then the best current cars."""
+    def section(title, items):
+        return f"<h3>{title}</h3><ul>{''.join(items)}</ul>" if items else ""
+
+    alerted = {a["vin"] for a in alerts}
+    changed = [r for r in rows if r["vin"] not in alerted
+               and (r["gone"] or r["status"] in ("new", "price_drop", "price_up"))]
+    top = sorted((r for r in rows if not r["gone"]), key=lambda r: -r["score"])[:top_n]
+    body = (section("Worth a look", [_email_item(a, _change_label(a)) for a in alerts])
+            + section("Other changes", [_email_item(c, _change_label(c)) for c in changed]))
+    if not body:
+        body = "<p>No changes since the last run.</p>"
+    warn = "".join(f"<p><b>Warning:</b> {html.escape(str(w))}</p>" for w in warnings)
+    url = html.escape(str(dashboard_path))
+    return (f"<h2>MX-5 RF Hunter</h2>{warn}{body}{section('Top cars now', [_email_item(r) for r in top])}"
+            f'<p>Full dashboard: <a href="{url}">{url}</a></p>')

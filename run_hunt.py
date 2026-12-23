@@ -172,17 +172,18 @@ def main():
     tiers = {t: sum(1 for r in active if r["tier"] == t) for t in TIER_ORDER}
     log(f"{len(active)} matching cars | tiers {tiers} | {len(alerts)} alerts | {calls} API calls | {out}")
 
-    # 7. Alerts
-    if alerts and not args.no_notify and not args.sandbox:
-        alerts.sort(key=lambda r: -r["score"])
-        top = alerts[0]
-        if cfg["alerts"]["toast"]:
+    # 7. Alerts: desktop toast only when there's news; email summary after every real run
+    alerts.sort(key=lambda r: -r["score"])
+    if not (args.no_notify or args.sandbox or args.demo):
+        if alerts and cfg["alerts"]["toast"]:
+            top = alerts[0]
             notify.toast(f"MX-5 RF: {len(alerts)} new/price-drop match{'es' if len(alerts) > 1 else ''}",
                          f"Best: [{top['tier']}] {top['year']} ${top['price']:,.0f}, {top['miles']:,.0f} mi, "
                          f"{top['city']} {top['state']}")
         if cfg["alerts"]["email"] or os.environ.get("SMTP_PASSWORD"):
             try:
-                sent = notify.email(f"MX-5 RF Hunter: {len(alerts)} new match(es)", dashboard.email_html(alerts, os.environ.get("DASHBOARD_URL") or out))
+                body = dashboard.email_html(rows, alerts, os.environ.get("DASHBOARD_URL") or out, meta["warnings"])
+                sent = notify.email(dashboard.email_subject(rows, alerts), body)
                 log("Email sent" if sent else "Email skipped - SMTP settings missing in .env")
             except Exception as e:
                 log(f"Email failed: {e}")

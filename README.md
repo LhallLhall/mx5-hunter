@@ -18,7 +18,8 @@ Try it without a key: `python run_hunt.py --demo --open` (fake listings).
 4. Scores 0–100 → tier: value 35 · history 20 · year 15 (2021+ preferred) · miles 15 · distance 10 · color 5 (red/gray 5, black/white/silver 2).
    Branded/unclean title → forced F. Transmission not stated → capped at B until you confirm.
 5. Tracks history in `data/hunter.db`: NEW, PRICE DROP, and SOLD/REMOVED badges.
-6. Writes `output/dashboard.html` and sends a desktop notification (optional email) for new/dropped cars at tier B or better.
+6. Writes `output/dashboard.html`, sends a desktop notification for new/dropped cars at tier B or better, and (if email
+   is set up) emails a summary after every real run, including days with no changes.
 
 Tune everything in `config.toml`. Log: `logs/hunt.log`.
 
